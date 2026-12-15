@@ -1,0 +1,78 @@
+---
+title: "Four days of walking, Koh Phangan"
+place: "Inner Walk, Koh Phangan, Thailand"
+year: 2026
+order: 4
+draft: true
+---
+
+I've done the [Inner Walk](/en/practices/inner-walk/) retreat twice.
+
+Four days. Four hours of continuous walking each day.
+
+That's the whole description, and it really is all that happens there. But
+four hours of continuous walking is a different thing entirely from what it
+sounds like when you read about it.
+
+And it's worth being clear about what "walking" means here. You're not
+hiking around the island. You walk back and forth in a straight line, along
+about fifteen meters, roughly twenty-five steps. You reach the end, turn
+around, come back. For four hours.
+
+## How the day is built
+
+Each day opens with a circle. You sit and talk about various subjects,
+mostly Buddhist ones.
+
+Then you walk.
+
+At the end of the day there's a sharing circle, where people talk about the
+four days of walking and what comes up in them.
+
+Participation is by donation and dāna.
+
+## What happened to me there
+
+Every day held a new discovery. Not all at once, and not anything I was
+waiting for.
+
+The first was the body. After a few hours of walking, physical pain starts
+to show up, simply from walking that long. It doesn't disappear when you
+decide to ignore it, and it isn't exactly a disaster either. It's just there,
+keeping you company.
+
+Then came the thoughts about the other people. Who they are, what they do,
+what their actions are. You walk beside them for hours without speaking to
+them, and the mind invents stories for them.
+
+And then there's what you think about across four hours.
+
+This is the part that's hard to convey to someone who hasn't been there. At
+first the thoughts are the ones you already know — what happened yesterday,
+what needs doing tomorrow. But four hours is a long time. Those thoughts run
+out. And then more arrive, and more, and they start reaching a different
+depth. I didn't know how many layers were down there until I let the time do
+the work.
+
+And sometimes, toward the end, I had the feeling that there were no thoughts
+left in my head at all. Just from how long I'd been with myself and with my
+own thinking. As though the supply had run out.
+
+## What I took from it
+
+I feel I did a lot of work there on observing thoughts and recognizing them.
+
+Not on stopping them. On seeing them arrive, and knowing that this is a
+thought.
+
+## Who it's for
+
+Anyone who's on Koh Phangan.
+
+No prior experience is needed. You don't need to know how to sit, you don't
+need to know what Buddhism is, you don't need to prepare. Just come and walk.
+
+I recommend it highly.
+
+For more on the practice itself and how it works, I've written about it at
+length [here](/en/practices/inner-walk/).

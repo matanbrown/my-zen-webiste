@@ -37,9 +37,15 @@ donation-based.
 
 ## How it actually works
 
-You walk, again and again, along the same short route.
+You walk at a natural pace, back and forth in a straight line, along about
+fifteen meters — roughly twenty-five steps. You reach the end, turn around,
+and come back.
 
 And that's more or less everything you'd see from the outside.
+
+The shortness of the route isn't a limitation so much as the point. When
+there's nowhere to get to and nothing to look at on the way, not much is
+left outside of what's happening inside.
 
 But while walking, something starts to reveal itself.
 
