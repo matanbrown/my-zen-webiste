@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ShareButtons from "../../components/ShareButtons.astro";
+import Gallery from "../../components/Gallery.astro";
 
 export async function getStaticPaths() {
   const retreats = await getCollection("retreats", ({ data }) => !data.draft);
@@ -25,6 +26,15 @@ const description = `${entry.data.place}${entry.data.year ? " · " + entry.data.
   <div class="prose">
     <Content />
   </div>
+
+  {entry.data.gallery && (
+    <Gallery
+      photos={entry.data.gallery}
+      title="תמונות"
+      note="הקשה על תמונה תפתח אותה בגודל מלא."
+    />
+  )}
+
   <ShareButtons title={entry.data.title} lang="he" />
 
   <p><a href="/retreats/">← כל הריטריטים</a></p>
