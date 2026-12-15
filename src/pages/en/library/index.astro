@@ -1,0 +1,122 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+// Links out to texts hosted elsewhere — we never reproduce the books
+// themselves, only their details and a download link.
+const entries = (await getCollection("libraryEn", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.order - a.data.order || a.data.title.localeCompare(b.data.title, "en"),
+);
+
+const items = await Promise.all(
+  entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+);
+---
+
+<BaseLayout
+  lang="en"
+  title="Library"
+  description="Recommended books and texts on Zen and Buddhism, most of them free to download."
+>
+  <p class="eyebrow">Books and texts, most of them free to download</p>
+  <h1>Library</h1>
+
+  <p class="intro">
+    Texts that have helped me, or that I think deserve to be easy to find. Each
+    link goes to the translator's or publisher's own page — nothing is hosted
+    here.
+  </p>
+
+  {
+    items.map(({ entry, Content }) => (
+      <article class="card entry">
+        {entry.data.coverImage && (
+          <img
+            class="cover"
+            src={entry.data.coverImage}
+            alt={entry.data.coverImageAlt ?? entry.data.title}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+
+        <p class="eyebrow">
+          {[entry.data.author, entry.data.tradition].filter(Boolean).join(" · ")}
+        </p>
+
+        <h2>{entry.data.title}</h2>
+        {entry.data.originalTitle && <p class="original">{entry.data.originalTitle}</p>}
+        {entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}
+
+        <p class="meta">
+          {entry.data.translator && <span>Translated by {entry.data.translator}</span>}
+          {entry.data.publisher && <span>{entry.data.publisher}</span>}
+          {entry.data.year && <span>{entry.data.year}</span>}
+          {entry.data.language && <span>{entry.data.language}</span>}
+          {entry.data.formats?.length && <span>{entry.data.formats.join(" · ")}</span>}
+          {entry.data.free && <span class="free">Free</span>}
+        </p>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <p class="cta">
+          <a class="button" href={entry.data.externalUrl} target="_blank" rel="noopener">
+            {entry.data.externalLabel ?? "Go to the book"}
+          </a>
+        </p>
+      </article>
+    ))
+  }
+
+  {entries.length === 0 && <p>Nothing here yet — soon.</p>}
+</BaseLayout>
+
+<style>
+  .intro {
+    color: var(--color-muted, inherit);
+    margin-block-end: var(--space-4, 2rem);
+  }
+  .entry + .entry {
+    margin-block-start: var(--space-4, 2rem);
+  }
+  .entry h2 {
+    margin: 0;
+  }
+  .cover {
+    inline-size: 120px;
+    block-size: auto;
+    border-radius: 4px;
+    float: inline-start;
+    margin: 0 0 var(--space-2, 1rem) 0;
+    margin-inline-end: var(--space-2, 1rem);
+  }
+  .original {
+    margin: 0;
+    font-size: 0.9em;
+    opacity: 0.7;
+  }
+  .subtitle {
+    margin: 0.4em 0 0;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em 0.9em;
+    margin: 0.6em 0 0;
+    font-size: 0.85em;
+    opacity: 0.75;
+  }
+  .meta .free {
+    font-weight: 600;
+    opacity: 1;
+  }
+  .prose {
+    margin-block-start: var(--space-2, 1rem);
+  }
+  .cta {
+    margin-block-end: 0;
+    clear: both;
+  }
+</style>

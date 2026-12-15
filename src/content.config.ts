@@ -79,6 +79,32 @@ const practices = defineCollection({
   }),
 });
 
+// Digital library — books/texts available elsewhere (mostly free, legal
+// downloads by their own translators/publishers). We only ever store the
+// metadata and a link out; never the text itself.
+const library = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/library" }),
+  schema: z.object({
+    title: z.string(),
+    originalTitle: z.string().optional(), // e.g. "Denkōroku 傳光録"
+    author: z.string().optional(),
+    translator: z.string().optional(),
+    publisher: z.string().optional(),
+    year: z.number().optional(), // year of *this* edition
+    subtitle: z.string().optional(), // תיאור קצר, שורה אחת
+    tradition: z.string().optional(), // e.g. "סוטו זן", "תהרוואדה"
+    language: z.string().optional(), // language of the linked text, e.g. "עברית"
+    formats: z.array(z.string()).optional(), // e.g. ["PDF", "EPUB"]
+    free: z.boolean().default(true), // free/no-cost download
+    externalUrl: z.string().url(), // required — the whole point of an entry
+    externalLabel: z.string().optional(),
+    order: z.number().default(0), // manual display order; ties broken by title
+    coverImage: z.string().optional(),
+    coverImageAlt: z.string().optional(), // describe what's actually in the image; falls back to title
+    draft: z.boolean().default(false),
+  }),
+});
+
 // ---------------------------------------------------------------------------
 // English mirrors. Same schemas, same IDs/slugs as their Hebrew counterparts
 // (so the language switcher can map /x/slug/ <-> /en/x/slug/ directly),
@@ -110,4 +136,9 @@ const practicesEn = defineCollection({
   schema: practices.schema,
 });
 
-export const collections = { lessons, poems, retreats, inspirations, practices, lessonsEn, poemsEn, retreatsEn, inspirationsEn, practicesEn };
+const libraryEn = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/en/library" }),
+  schema: library.schema,
+});
+
+export const collections = { lessons, poems, retreats, inspirations, practices, library, lessonsEn, poemsEn, retreatsEn, inspirationsEn, practicesEn, libraryEn };
