@@ -14,6 +14,11 @@ That's the whole description, and it really is all that happens there. But
 four hours of continuous walking is a different thing entirely from what it
 sounds like when you read about it.
 
+And it's worth being clear about what "walking" means here. You're not
+hiking around the island. You walk back and forth in a straight line, along
+about fifteen meters, roughly twenty-five steps. You reach the end, turn
+around, come back. For four hours.
+
 ## How the day is built
 
 Each day opens with a circle. You sit and talk about various subjects,
