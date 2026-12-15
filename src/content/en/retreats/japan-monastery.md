@@ -4,6 +4,53 @@ place: "Antaiji, Japan"
 order: 3
 coverImage: "https://media.matanbrown.com/retreats/japan-monastery/cover.webp"
 coverImageAlt: "A corridor at a Zen monastery in Japan"
+gallery:
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/hondo-garden"
+    alt: "A dark wooden hall with a curved tiled roof, fronted by a raked gravel garden with three stones"
+    caption: "The hall and the stone garden in front of it."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/bell"
+    alt: "A large bronze bell hanging in an open structure, with a rack of slippers beside it"
+    caption: "The bell, and the slipper rack beside it."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/zendo"
+    alt: "An empty tatami hall with paper doors and a dark altar in the corner"
+    caption: "The tatami hall."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/ejo-poster"
+    alt: "A poster bearing the portrait of a Zen monk on a wall, with schedule sheets pinned beside it"
+    caption: "The day's schedule, next to a portrait of Koun Ejō — Dōgen's student and successor."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/rice-paddy"
+    alt: "A flooded rice paddy with a forested hill behind it"
+    caption: "The rice field."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/tools"
+    alt: "Farm tools lined up along a green corrugated metal wall"
+    caption: "The tools along the wall."
+    w: 1400
+    h: 1050
+    full: 1400
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/woodshed"
+    alt: "An open shed with piles of split firewood across the floor"
+    caption: "The woodshed."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/udon"
+    alt: "A metal tray filled with coils of fresh noodles"
+    caption: "Fresh noodles in the kitchen."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/library"
+    alt: "A study with full bookshelves, a wooden desk and an old office chair"
+    caption: "The library."
+    w: 900
+    h: 1200
 draft: false
 ---
 

@@ -45,6 +45,24 @@ const retreats = defineCollection({
     coverImage: z.string().optional(),
     coverImageAlt: z.string().optional(), // describe what's actually in the image; falls back to title
     coverImageCredit: z.string().optional(), // when the photo is of someone else's work (a sign, a poster), credit them
+    // Photo gallery. `base` is the R2 key prefix shared by every size of one
+    // photo, e.g. ".../gallery/rice-paddy" — Gallery.astro appends the width
+    // suffixes (-t300/-t450/-t600 square thumbs, -900/-1400 full) rather than
+    // listing all five URLs per photo here. `w`/`h` are the FULL image's
+    // dimensions, used to reserve space so the page doesn't jump while the
+    // image loads.
+    gallery: z
+      .array(
+        z.object({
+          base: z.string(),
+          alt: z.string(), // describe what's actually in the photo
+          caption: z.string().optional(),
+          w: z.number(),
+          h: z.number(),
+          full: z.number().default(900), // widest full-size variant that exists for this photo
+        }),
+      )
+      .optional(),
     draft: z.boolean().default(false),
   }),
 });

@@ -4,6 +4,53 @@ place: "אנטאיג'י (Antaiji), יפן"
 order: 3
 coverImage: "https://media.matanbrown.com/retreats/japan-monastery/cover.webp"
 coverImageAlt: "מסדרון במנזר זן ביפן"
+gallery:
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/hondo-garden"
+    alt: "אולם עץ כהה עם גג רעפים מעוקל, ולפניו גן חצץ מסורק עם שלוש אבנים"
+    caption: "האולם וגן האבנים שלפניו."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/bell"
+    alt: "פעמון ברונזה גדול תלוי במבנה פתוח, ולידו מדף כפכפים"
+    caption: "הפעמון, ולידו מדף הכפכפים."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/zendo"
+    alt: "אולם טטאמי ריק עם דלתות נייר ומזבח כהה בפינה"
+    caption: "אולם הטטאמי."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/ejo-poster"
+    alt: "כרזה עם דיוקנו של נזיר זן תלויה על קיר, ולצידה דפי לוח זמנים"
+    caption: "לוח הזמנים של היום, לצד דיוקנו של קואן אג'ו — תלמידו של דוגן ויורשו."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/rice-paddy"
+    alt: "שדה אורז מוצף במים, ומאחוריו גבעה מיוערת"
+    caption: "שדה האורז."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/tools"
+    alt: "כלי עבודה חקלאיים ערוכים בשורה לאורך קיר פח ירוק"
+    caption: "כלי העבודה לאורך הקיר."
+    w: 1400
+    h: 1050
+    full: 1400
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/woodshed"
+    alt: "סככה פתוחה עם ערימות עצי הסקה בקעים על הרצפה"
+    caption: "סככת העצים."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/udon"
+    alt: "תבנית מתכת מלאה בקנים של אטריות טריות"
+    caption: "אטריות טריות במטבח."
+    w: 900
+    h: 1200
+  - base: "https://media.matanbrown.com/retreats/japan-monastery/gallery/library"
+    alt: "חדר עבודה עם כונניות ספרים מלאות, שולחן עץ וכיסא משרדי ישן"
+    caption: "הספרייה."
+    w: 900
+    h: 1200
 draft: false
 ---
 

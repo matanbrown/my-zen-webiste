@@ -1,0 +1,122 @@
+---
+/**
+ * Photo gallery for retreat entries.
+ *
+ * Built for a phone on a slow connection, which drove every decision here:
+ *
+ * - The grid shows SQUARE thumbnails (-t300/-t450/-t600), not scaled-down
+ *   copies of the full photo. A thumbnail displayed at ~170px doesn't need the
+ *   pixels of a 1200px portrait, and cropping to a square drops another
+ *   quarter of them. Nine thumbs cost ~124KB on a 1x phone, ~267KB at 2x.
+ * - The full-size photo (-900, sometimes -1400) is only fetched if the reader
+ *   actually taps one — it's a plain <a href>, so that costs no JavaScript.
+ *   A lightbox library would be 30-50KB of script to reimplement what the
+ *   browser already does.
+ * - loading="lazy" on every image: the gallery sits well below the fold, so
+ *   nothing here is fetched until someone scrolls to it.
+ * - Explicit width/height on each <img> reserves the space before the bytes
+ *   arrive. Without it the text below jumps as each photo lands, which is the
+ *   single most irritating thing a phone page can do.
+ *
+ * `sizes` must match the CSS grid below — if you change the column widths,
+ * change it here too, or browsers will pick the wrong file.
+ */
+interface Photo {
+  base: string;
+  alt: string;
+  caption?: string;
+  w: number;
+  h: number;
+  full?: number;
+}
+
+interface Props {
+  photos: Photo[];
+  title?: string;
+  /** Shown under the grid, e.g. a note that tapping opens the full photo. */
+  note?: string;
+}
+
+const { photos, title, note } = Astro.props;
+const THUMBS = [300, 450, 600];
+---
+
+{
+  photos?.length > 0 && (
+    <section class="gallery">
+      {title && <h2>{title}</h2>}
+
+      <ul class="grid">
+        {photos.map((photo) => (
+          <li>
+            <figure>
+              <a href={`${photo.base}-${photo.full ?? 900}.webp`} target="_blank" rel="noopener">
+                <img
+                  src={`${photo.base}-t450.webp`}
+                  srcset={THUMBS.map((w) => `${photo.base}-t${w}.webp ${w}w`).join(", ")}
+                  sizes="(max-width: 600px) 44vw, (max-width: 900px) 30vw, 220px"
+                  width="450"
+                  height="450"
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              {photo.caption && <figcaption>{photo.caption}</figcaption>}
+            </figure>
+          </li>
+        ))}
+      </ul>
+
+      {note && <p class="note">{note}</p>}
+    </section>
+  )
+}
+
+<style>
+  .gallery {
+    margin-block: var(--space-4, 2rem);
+  }
+  .grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    /* Two columns on a phone, filling out to 220px cells on wider screens.
+       Keep `sizes` above in step with these numbers. */
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--space-2, 1rem);
+  }
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+  }
+  .grid figure {
+    margin: 0;
+  }
+  .grid img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--color-border, rgba(128, 128, 128, 0.15));
+  }
+  .grid a {
+    display: block;
+    line-height: 0;
+  }
+  .grid figcaption {
+    margin-top: 0.45em;
+    font-size: 0.8em;
+    line-height: 1.4;
+    opacity: 0.75;
+  }
+  .note {
+    margin-top: var(--space-2, 1rem);
+    font-size: 0.8em;
+    opacity: 0.6;
+  }
+</style>
