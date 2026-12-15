@@ -1,0 +1,41 @@
+---
+// A quiet, small line-art icon of a seated figure — for section headers.
+// Deliberately modest: the ensō is the site's one signature element (see
+// Enso.astro), so this stays small and understated, never competing with it.
+interface Props {
+  size?: number;
+}
+const { size = 40 } = Astro.props;
+---
+
+<svg
+  class="seated-figure"
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <circle cx="32" cy="15" r="7" stroke="var(--ink)" stroke-width="3" />
+  <path
+    d="M18 50 C18 36, 24 28, 32 28 C40 28, 46 36, 46 50"
+    stroke="var(--ink)"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+  <path
+    d="M12 52 Q32 44 52 52"
+    stroke="var(--ink)"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+</svg>
+
+<style>
+  .seated-figure {
+    display: block;
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+</style>
