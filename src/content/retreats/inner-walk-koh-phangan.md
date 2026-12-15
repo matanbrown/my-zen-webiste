@@ -1,6 +1,7 @@
 ---
 title: "ארבעה ימים של הליכה, קופנגן"
 place: "Inner Walk, קופנגן, תאילנד"
+year: 2026
 order: 4
 draft: true
 ---
