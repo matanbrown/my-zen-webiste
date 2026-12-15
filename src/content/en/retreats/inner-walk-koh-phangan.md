@@ -3,7 +3,7 @@ title: "Four days of walking, Koh Phangan"
 place: "Inner Walk, Koh Phangan, Thailand"
 year: 2026
 order: 4
-draft: true
+draft: false
 ---
 
 I've done the [Inner Walk](/en/practices/inner-walk/) retreat twice.
