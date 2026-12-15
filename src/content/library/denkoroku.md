@@ -1,4 +1,5 @@
 ---
+kind: "book"
 title: "רשומות העברת האור"
 originalTitle: "דנקורוקו · 傳光録"
 author: "קייזן ג'וקין"

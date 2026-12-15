@@ -1,4 +1,5 @@
 ---
+kind: "book"
 title: "The Record of the Transmission of the Light"
 originalTitle: "Denkōroku · 傳光録"
 author: "Keizan Jōkin"

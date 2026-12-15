@@ -2,75 +2,113 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
-// Links out to texts hosted elsewhere — we never reproduce the books
-// themselves, only their details and a download link.
-const entries = (await getCollection("libraryEn", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.order - a.data.order || a.data.title.localeCompare(b.data.title, "en"),
+// Links out to things hosted elsewhere — we never reproduce the books, talks
+// or texts themselves, only their details and a way to get there.
+
+// Section order is deliberate: read first, then listen, then go sit.
+const SECTIONS = [
+  { kind: "book", heading: "Books", blurb: "Full texts, most of them free to download." },
+  { kind: "listen", heading: "Listening", blurb: "Podcasts and talks, mostly in Hebrew." },
+  { kind: "read", heading: "Reading online", blurb: "Blogs and libraries that keep growing." },
+  {
+    kind: "practice",
+    heading: "Places to practice",
+    blurb: "Centres, schools and monasteries — in Israel and abroad.",
+  },
+] as const;
+
+const all = await getCollection("libraryEn", ({ data }) => !data.draft);
+
+const sections = await Promise.all(
+  SECTIONS.map(async (section) => {
+    const entries = all
+      .filter((entry) => entry.data.kind === section.kind)
+      .sort(
+        (a, b) => b.data.order - a.data.order || a.data.title.localeCompare(b.data.title, "en"),
+      );
+
+    return {
+      ...section,
+      items: await Promise.all(
+        entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+      ),
+    };
+  }),
 );
 
-const items = await Promise.all(
-  entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
-);
+const visible = sections.filter((section) => section.items.length > 0);
 ---
 
 <BaseLayout
   lang="en"
   title="Library"
-  description="Recommended books and texts on Zen and Buddhism, most of them free to download."
+  description="Books, podcasts and places to practice — Zen and Buddhism, most of it free."
 >
-  <p class="eyebrow">Books and texts, most of them free to download</p>
+  <p class="eyebrow">Books, listening, and places to practice</p>
   <h1>Library</h1>
 
   <p class="intro">
-    Texts that have helped me, or that I think deserve to be easy to find. Each
-    link goes to the translator's or publisher's own page — nothing is hosted
-    here.
+    What has helped me, and what I think deserves to be easy to find. Nothing is
+    hosted here — every link goes to whoever did the work. Much of this is in
+    Hebrew; each entry says so.
   </p>
 
   {
-    items.map(({ entry, Content }) => (
-      <article class="card entry">
-        {entry.data.coverImage && (
-          <img
-            class="cover"
-            src={entry.data.coverImage}
-            alt={entry.data.coverImageAlt ?? entry.data.title}
-            loading="lazy"
-            decoding="async"
-          />
-        )}
+    visible.map((section) => (
+      <section class="section">
+        <h2 class="section-heading">{section.heading}</h2>
+        <p class="section-blurb">{section.blurb}</p>
 
-        <p class="eyebrow">
-          {[entry.data.author, entry.data.tradition].filter(Boolean).join(" · ")}
-        </p>
+        {section.items.map(({ entry, Content }) => (
+          <article class="card entry">
+            {entry.data.coverImage && (
+              <img
+                class="cover"
+                src={entry.data.coverImage}
+                alt={entry.data.coverImageAlt ?? entry.data.title}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
 
-        <h2>{entry.data.title}</h2>
-        {entry.data.originalTitle && <p class="original">{entry.data.originalTitle}</p>}
-        {entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}
+            {(entry.data.author || entry.data.tradition || entry.data.location) && (
+              <p class="eyebrow">
+                {[entry.data.author, entry.data.tradition, entry.data.location]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
 
-        <p class="meta">
-          {entry.data.translator && <span>Translated by {entry.data.translator}</span>}
-          {entry.data.publisher && <span>{entry.data.publisher}</span>}
-          {entry.data.year && <span>{entry.data.year}</span>}
-          {entry.data.language && <span>{entry.data.language}</span>}
-          {entry.data.formats?.length && <span>{entry.data.formats.join(" · ")}</span>}
-          {entry.data.free && <span class="free">Free</span>}
-        </p>
+            <h3>{entry.data.title}</h3>
+            {entry.data.originalTitle && <p class="original">{entry.data.originalTitle}</p>}
+            {entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}
 
-        <div class="prose">
-          <Content />
-        </div>
+            <p class="meta">
+              {entry.data.translator && <span>Translated by {entry.data.translator}</span>}
+              {entry.data.publisher && <span>{entry.data.publisher}</span>}
+              {entry.data.year && <span>{entry.data.year}</span>}
+              {entry.data.language && <span>{entry.data.language}</span>}
+              {entry.data.formats?.length && <span>{entry.data.formats.join(" · ")}</span>}
+              {entry.data.free === true && <span class="badge free">Free</span>}
+              {entry.data.free === false && <span class="badge paid">Paid</span>}
+            </p>
 
-        <p class="cta">
-          <a class="button" href={entry.data.externalUrl} target="_blank" rel="noopener">
-            {entry.data.externalLabel ?? "Go to the book"}
-          </a>
-        </p>
-      </article>
+            <div class="prose">
+              <Content />
+            </div>
+
+            <p class="cta">
+              <a class="button" href={entry.data.externalUrl} target="_blank" rel="noopener">
+                {entry.data.externalLabel ?? "Open the link"}
+              </a>
+            </p>
+          </article>
+        ))}
+      </section>
     ))
   }
 
-  {entries.length === 0 && <p>Nothing here yet — soon.</p>}
+  {visible.length === 0 && <p>Nothing here yet — soon.</p>}
 </BaseLayout>
 
 <style>
@@ -78,14 +116,26 @@ const items = await Promise.all(
     color: var(--color-muted, inherit);
     margin-block-end: var(--space-4, 2rem);
   }
-  .entry + .entry {
-    margin-block-start: var(--space-4, 2rem);
+  .section + .section {
+    margin-block-start: var(--space-5, 3rem);
   }
-  .entry h2 {
+  .section-heading {
+    margin-block-end: 0;
+  }
+  .section-blurb {
+    margin: 0.2em 0 var(--space-3, 1.5rem);
+    font-size: 0.9em;
+    opacity: 0.7;
+  }
+  .entry + .entry {
+    margin-block-start: var(--space-3, 1.5rem);
+  }
+  .entry h3 {
     margin: 0;
+    font-size: 1.25em;
   }
   .cover {
-    inline-size: 120px;
+    inline-size: 110px;
     block-size: auto;
     border-radius: 4px;
     float: inline-start;
@@ -108,7 +158,7 @@ const items = await Promise.all(
     font-size: 0.85em;
     opacity: 0.75;
   }
-  .meta .free {
+  .meta .badge {
     font-weight: 600;
     opacity: 1;
   }
