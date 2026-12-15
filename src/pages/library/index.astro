@@ -2,73 +2,107 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-// Links out to texts hosted elsewhere — we never reproduce the books
-// themselves, only their details and a download link.
-const entries = (await getCollection("library", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.order - a.data.order || a.data.title.localeCompare(b.data.title, "he"),
+// Links out to things hosted elsewhere — we never reproduce the books, talks
+// or texts themselves, only their details and a way to get there.
+
+// Section order is deliberate: read first, then listen, then go sit.
+const SECTIONS = [
+  { kind: "book", heading: "ספרים", blurb: "טקסטים מלאים, רובם להורדה חופשית." },
+  { kind: "listen", heading: "האזנה", blurb: "פודקאסטים ושיחות, בעיקר בעברית." },
+  { kind: "read", heading: "קריאה ברשת", blurb: "בלוגים וספריות שמתעדכנים." },
+  { kind: "practice", heading: "מקומות לתרגל", blurb: "מרכזים, בתי ספר ומנזרים — בארץ ובעולם." },
+] as const;
+
+const all = await getCollection("library", ({ data }) => !data.draft);
+
+const sections = await Promise.all(
+  SECTIONS.map(async (section) => {
+    const entries = all
+      .filter((entry) => entry.data.kind === section.kind)
+      .sort(
+        (a, b) => b.data.order - a.data.order || a.data.title.localeCompare(b.data.title, "he"),
+      );
+
+    return {
+      ...section,
+      items: await Promise.all(
+        entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+      ),
+    };
+  }),
 );
 
-const items = await Promise.all(
-  entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
-);
+const visible = sections.filter((section) => section.items.length > 0);
 ---
 
 <BaseLayout
   title="ספרייה"
-  description="ספרים וטקסטים מומלצים על זן ובודהיזם, רובם להורדה חופשית."
+  description="ספרים, פודקאסטים ומקומות לתרגל — זן ובודהיזם, רובם בעברית ורובם חינם."
 >
-  <p class="eyebrow">ספרים וטקסטים, רובם להורדה חופשית</p>
+  <p class="eyebrow">ספרים, האזנה ומקומות לתרגל</p>
   <h1>ספרייה</h1>
 
   <p class="intro">
-    טקסטים שעזרו לי, או שאני חושב שראוי שיהיו נגישים בעברית. הקישורים מובילים
-    אל האתרים של המתרגמים והמוציאים לאור עצמם — הספרים אינם מתארחים כאן.
+    מה שעזר לי, ומה שלדעתי ראוי שיהיה קל למצוא בעברית. שום דבר לא מתארח כאן —
+    כל קישור מוביל אל האתר של מי שעשה את העבודה.
   </p>
 
   {
-    items.map(({ entry, Content }) => (
-      <article class="card entry">
-        {entry.data.coverImage && (
-          <img
-            class="cover"
-            src={entry.data.coverImage}
-            alt={entry.data.coverImageAlt ?? entry.data.title}
-            loading="lazy"
-            decoding="async"
-          />
-        )}
+    visible.map((section) => (
+      <section class="section">
+        <h2 class="section-heading">{section.heading}</h2>
+        <p class="section-blurb">{section.blurb}</p>
 
-        <p class="eyebrow">
-          {[entry.data.author, entry.data.tradition].filter(Boolean).join(" · ")}
-        </p>
+        {section.items.map(({ entry, Content }) => (
+          <article class="card entry">
+            {entry.data.coverImage && (
+              <img
+                class="cover"
+                src={entry.data.coverImage}
+                alt={entry.data.coverImageAlt ?? entry.data.title}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
 
-        <h2>{entry.data.title}</h2>
-        {entry.data.originalTitle && <p class="original">{entry.data.originalTitle}</p>}
-        {entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}
+            {(entry.data.author || entry.data.tradition || entry.data.location) && (
+              <p class="eyebrow">
+                {[entry.data.author, entry.data.tradition, entry.data.location]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
 
-        <p class="meta">
-          {entry.data.translator && <span>תרגום: {entry.data.translator}</span>}
-          {entry.data.publisher && <span>{entry.data.publisher}</span>}
-          {entry.data.year && <span>{entry.data.year}</span>}
-          {entry.data.language && <span>{entry.data.language}</span>}
-          {entry.data.formats?.length && <span>{entry.data.formats.join(" · ")}</span>}
-          {entry.data.free && <span class="free">חינם</span>}
-        </p>
+            <h3>{entry.data.title}</h3>
+            {entry.data.originalTitle && <p class="original">{entry.data.originalTitle}</p>}
+            {entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}
 
-        <div class="prose">
-          <Content />
-        </div>
+            <p class="meta">
+              {entry.data.translator && <span>תרגום: {entry.data.translator}</span>}
+              {entry.data.publisher && <span>{entry.data.publisher}</span>}
+              {entry.data.year && <span>{entry.data.year}</span>}
+              {entry.data.language && <span>{entry.data.language}</span>}
+              {entry.data.formats?.length && <span>{entry.data.formats.join(" · ")}</span>}
+              {entry.data.free === true && <span class="badge free">חינם</span>}
+              {entry.data.free === false && <span class="badge paid">בתשלום</span>}
+            </p>
 
-        <p class="cta">
-          <a class="button" href={entry.data.externalUrl} target="_blank" rel="noopener">
-            {entry.data.externalLabel ?? "לעמוד הספר"}
-          </a>
-        </p>
-      </article>
+            <div class="prose">
+              <Content />
+            </div>
+
+            <p class="cta">
+              <a class="button" href={entry.data.externalUrl} target="_blank" rel="noopener">
+                {entry.data.externalLabel ?? "לקישור"}
+              </a>
+            </p>
+          </article>
+        ))}
+      </section>
     ))
   }
 
-  {entries.length === 0 && <p>עדיין אין כאן כלום — בקרוב.</p>}
+  {visible.length === 0 && <p>עדיין אין כאן כלום — בקרוב.</p>}
 </BaseLayout>
 
 <style>
@@ -76,14 +110,26 @@ const items = await Promise.all(
     color: var(--color-muted, inherit);
     margin-block-end: var(--space-4, 2rem);
   }
-  .entry + .entry {
-    margin-block-start: var(--space-4, 2rem);
+  .section + .section {
+    margin-block-start: var(--space-5, 3rem);
   }
-  .entry h2 {
+  .section-heading {
+    margin-block-end: 0;
+  }
+  .section-blurb {
+    margin: 0.2em 0 var(--space-3, 1.5rem);
+    font-size: 0.9em;
+    opacity: 0.7;
+  }
+  .entry + .entry {
+    margin-block-start: var(--space-3, 1.5rem);
+  }
+  .entry h3 {
     margin: 0;
+    font-size: 1.25em;
   }
   .cover {
-    inline-size: 120px;
+    inline-size: 110px;
     block-size: auto;
     border-radius: 4px;
     float: inline-start;
@@ -106,7 +152,7 @@ const items = await Promise.all(
     font-size: 0.85em;
     opacity: 0.75;
   }
-  .meta .free {
+  .meta .badge {
     font-weight: 600;
     opacity: 1;
   }

@@ -79,26 +79,36 @@ const practices = defineCollection({
   }),
 });
 
-// Digital library — books/texts available elsewhere (mostly free, legal
-// downloads by their own translators/publishers). We only ever store the
-// metadata and a link out; never the text itself.
+// Library — things worth going to that live somewhere else: books, podcasts,
+// blogs, and places to actually sit. We only ever store metadata and a link
+// out, never the thing itself (same principle as `inspirations`).
+//
+// `kind` drives which section of /library/ an entry lands in, and which of the
+// optional fields are meaningful: `formats`/`translator` matter for a book and
+// are nonsense for a monastery, `location` the other way round. Section order
+// and headings live in the page, not here.
 const library = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/library" }),
   schema: z.object({
+    kind: z.enum(["book", "listen", "read", "practice"]),
     title: z.string(),
     originalTitle: z.string().optional(), // e.g. "Denkōroku 傳光録"
-    author: z.string().optional(),
+    author: z.string().optional(), // author, host, teacher, or whoever is behind it
     translator: z.string().optional(),
     publisher: z.string().optional(),
     year: z.number().optional(), // year of *this* edition
     subtitle: z.string().optional(), // תיאור קצר, שורה אחת
     tradition: z.string().optional(), // e.g. "סוטו זן", "תהרוואדה"
-    language: z.string().optional(), // language of the linked text, e.g. "עברית"
+    location: z.string().optional(), // for `practice` entries, e.g. "עין דור" / "הידאקה, יפן"
+    language: z.string().optional(), // language of the linked thing, e.g. "עברית"
     formats: z.array(z.string()).optional(), // e.g. ["PDF", "EPUB"]
-    free: z.boolean().default(true), // free/no-cost download
+    // Tri-state on purpose: true renders a "free" badge, false a "paid" one, and
+    // unset renders neither — right for an org whose courses are donation-based
+    // or priced per-event, where either badge would be a claim we can't stand behind.
+    free: z.boolean().optional(),
     externalUrl: z.string().url(), // required — the whole point of an entry
     externalLabel: z.string().optional(),
-    order: z.number().default(0), // manual display order; ties broken by title
+    order: z.number().default(0), // manual order *within* a section; ties broken by title
     coverImage: z.string().optional(),
     coverImageAlt: z.string().optional(), // describe what's actually in the image; falls back to title
     draft: z.boolean().default(false),
