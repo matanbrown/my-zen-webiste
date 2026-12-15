@@ -1,6 +1,7 @@
 ---
 title: "A Retreat at a Monastery in Japan"
 place: "Antaiji, Japan"
+year: 2026
 order: 3
 coverImage: "https://media.matanbrown.com/retreats/japan-monastery/cover.webp"
 coverImageAlt: "A corridor at a Zen monastery in Japan"
