@@ -28,6 +28,16 @@ teaching also practices the art of calligraphy. You can hear him
 share this perspective, on Buddhism and on practice, in episode 36 of
 Psychodharma's [Hakarit podcast](https://www.pdharma.com/hakarit-podcast/episode-36).
 
-## How I knew him
+## How I came to know him
 
-*(my own account will be added here)*
+I came to Yuval through [Psychodharma](https://www.pdharma.com/). After a few
+courses with him I started coming to his sangha.
+
+That's where I met [shikantaza](/en/practices/zazen-shikantaza/) — just
+sitting — and it landed with me straight away.
+
+But it wasn't only the practice. It was Yuval's gentleness, the way he looks
+at life, and the way Buddhism is woven into it rather than set beside it.
+
+And the poetry most of all. Yuval brought poems and texts into his classes
+and used them to carry the Buddhist ideas he wanted to convey.
