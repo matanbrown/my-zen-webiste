@@ -3,6 +3,9 @@ title: "ארבעה ימים של הליכה, קופנגן"
 place: "Inner Walk, קופנגן, תאילנד"
 year: 2026
 order: 4
+coverImage: "https://media.matanbrown.com/retreats/inner-walk/how-to-walk.webp"
+coverImageAlt: "שלט במקום התרגול שכותרתו \"How to Walk?\", ובו הוראות התרגול של Inner Walk"
+coverImageCredit: "עיצוב השלט: innerwalk.org"
 draft: false
 ---
 
@@ -63,6 +66,12 @@ draft: false
 בודהיזם, לא צריך להתכונן. פשוט לבוא וללכת.
 
 אני ממליץ על זה מאוד.
+
+## איך נרשמים
+
+התאריכים של הריטריטים הקרובים מתפרסמים בלוח האירועים של Inner Walk:
+
+[innerwalk.org/event-list](https://www.innerwalk.org/event-list)
 
 למידע על התרגול עצמו ועל איך הוא עובד, כתבתי עליו בהרחבה
 [כאן](/practices/inner-walk/).

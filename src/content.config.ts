@@ -44,6 +44,7 @@ const retreats = defineCollection({
     order: z.number().default(0), // manual display order
     coverImage: z.string().optional(),
     coverImageAlt: z.string().optional(), // describe what's actually in the image; falls back to title
+    coverImageCredit: z.string().optional(), // when the photo is of someone else's work (a sign, a poster), credit them
     draft: z.boolean().default(false),
   }),
 });

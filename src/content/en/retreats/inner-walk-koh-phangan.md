@@ -3,6 +3,9 @@ title: "Four days of walking, Koh Phangan"
 place: "Inner Walk, Koh Phangan, Thailand"
 year: 2026
 order: 4
+coverImage: "https://media.matanbrown.com/retreats/inner-walk/how-to-walk.webp"
+coverImageAlt: "A sign at the practice site headed \"How to Walk?\", giving the Inner Walk practice instructions"
+coverImageCredit: "Sign design: innerwalk.org"
 draft: false
 ---
 
@@ -73,6 +76,12 @@ No prior experience is needed. You don't need to know how to sit, you don't
 need to know what Buddhism is, you don't need to prepare. Just come and walk.
 
 I recommend it highly.
+
+## How to sign up
+
+Dates for upcoming retreats are posted on the Inner Walk events board:
+
+[innerwalk.org/event-list](https://www.innerwalk.org/event-list)
 
 For more on the practice itself and how it works, I've written about it at
 length [here](/en/practices/inner-walk/).
