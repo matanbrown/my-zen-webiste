@@ -7,9 +7,8 @@ coverImageAlt: "A corridor at a Zen monastery in Japan"
 draft: false
 ---
 
-You've probably never heard of Antaiji. I hadn't either, until I started
-looking for a Zen monastery in Japan that lets practitioners from outside
-Japan join its retreats.
+I hadn't heard of Antaiji until I started looking for a Zen monastery in
+Japan that lets practitioners from outside Japan join its retreats.
 
 I spent five nights there.
 
@@ -24,19 +23,36 @@ break, dinner — and at the end of the day, another two hours of sitting.
 
 That's the schedule. It doesn't change, and it doesn't argue with you.
 
-Before I arrived I assumed the hard part would be the early start. It
-wasn't. The hard part was the two hours — twice a day, every day.
+I never thought the hard part would be the early start. What worried me
+going in was the length of the sittings — two hours, twice a day, every
+day.
 
 ## The work in the fields
 
 Between sittings you work. Mostly in the fields, sometimes in the kitchen,
 depending on what's needed that day.
 
+The dharma at the monastery isn't taught in theory classes in a room, and
+not by a monk standing and explaining it. You learn it working in the
+field.
+
 That part turned out to be one of the things that stayed with me most. The
 food at the monastery is very simple — rice, miso soup, a few small side
 dishes — and most of it comes from what the monastery grows itself. You
 work in the field in the morning and eat it at midday. There isn't much
 distance between those two things, and you feel it.
+
+## Living with the monks
+
+Living alongside the monks and taking part in the daily running of the
+place is a very strong experience. Not staying at a monastery and watching
+it from the side, but getting up at the same hour, eating the same food,
+working the same field.
+
+And the only thing asked of you there is to try to be present.
+
+You're allowed to get it wrong. That's an inseparable part of the
+learning. Just try to be present, and learn from the senior monks.
 
 ## The sesshin on the last day
 
