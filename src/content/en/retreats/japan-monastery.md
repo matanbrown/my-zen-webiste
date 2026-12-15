@@ -54,6 +54,16 @@ And the only thing asked of you there is to try to be present.
 You're allowed to get it wrong. That's an inseparable part of the
 learning. Just try to be present, and learn from the senior monks.
 
+## The ceremonies
+
+When I say ceremonies, I don't mean grand ones.
+
+There's a form for almost everything. What you do before entering the
+building where you sit. What you do before a meal, and after it. How you
+enter the toilet. What you do before you shower.
+
+And that's only part of it.
+
 ## The sesshin on the last day
 
 On the last day there's a ten-hour sesshin.
@@ -87,7 +97,7 @@ Looking back:
 
 - The work in the fields.
 - The landscape surrounding the monastery.
-- The ceremonies.
+- The small forms around everything.
 - And the simplicity of life for a few days.
 
 ## Would I recommend it
