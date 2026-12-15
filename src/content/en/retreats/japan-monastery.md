@@ -7,64 +7,132 @@ coverImageAlt: "A corridor at a Zen monastery in Japan"
 draft: false
 ---
 
-You've probably never heard of Antaiji. I hadn't either, until I started
-looking for a Zen monastery in Japan that lets practitioners from outside
-Japan join its retreats.
+I hadn't heard of Antaiji until I started looking for a Zen monastery in
+Japan that lets practitioners from outside Japan join its retreats.
 
-I spent five nights there, and the point of this post is simply to give
-a clear picture of what life at the monastery actually looks like. How
-you get there, what you do during the day, what you eat, what surprised
-me, and who I think this experience could be a good fit for.
+I spent five nights there.
 
-## Why Antaiji specifically?
+## The day starts at four in the morning
 
-There are quite a few Zen monasteries in Japan, but Antaiji is one of
-the few places that runs retreats specifically for practitioners from
-outside Japan. That was one of the main reasons I chose to go there.
+You get up at four.
 
-If you're looking to experience an active Zen monastery in the country
-where Soto Zen originated, in my view this is an excellent option.
+Then you sit for two hours.
 
-## How do you get there?
+After that, breakfast, and from there out to work in the fields. Lunch, a
+break, dinner — and at the end of the day, another two hours of sitting.
 
-I came from Kyoto.
+That's the schedule. It doesn't change, and it doesn't argue with you.
 
-The trip involves about four hours by train to Hamasaka station, then a
-bus toward Tottori, and finally about an hour's walk to the monastery.
+I never thought the hard part would be the early start. What worried me
+going in was the length of the sittings — two hours, twice a day, every
+day.
 
-Antaiji's website has detailed, up-to-date directions, so I'd recommend
-using those before you travel.
+## The work in the fields
 
-## How much does it cost?
+Between sittings you work. Mostly in the fields, sometimes in the kitchen,
+depending on what's needed that day.
 
-The retreat I attended cost 55,000 yen for five nights.
+The dharma at the monastery isn't taught in theory classes in a room, and
+not by a monk standing and explaining it. You learn it working in the
+field.
 
-The price may change, so it's always worth checking the current price
-on Antaiji's official site.
+That part turned out to be one of the things that stayed with me most. The
+food at the monastery is very simple — rice, miso soup, a few small side
+dishes — and most of it comes from what the monastery grows itself. You
+work in the field in the morning and eat it at midday. There isn't much
+distance between those two things, and you feel it.
 
-## What does the daily schedule look like?
+## Living with the monks
 
-The daily schedule is fixed and simple.
+Living alongside the monks and taking part in the daily running of the
+place is a very strong experience. Not staying at a monastery and watching
+it from the side, but getting up at the same hour, eating the same food,
+working the same field.
 
-The day is made up of meditation sittings, meals, cleaning, physical
-work at the monastery, and a short rest period.
+And the only thing asked of you there is to try to be present.
 
-When you're not sitting in meditation, you work — mostly in the fields
-or the kitchen, depending on what's needed that particular day.
+You're allowed to get it wrong. That's an inseparable part of the
+learning. Just try to be present, and learn from the senior monks.
 
-## The food
+## The ceremonies
 
-The food is very simple.
+When I say ceremonies, I don't mean grand ones.
 
-Most meals were rice, miso soup, and a few small side dishes.
+There's a form for almost everything. What you do before entering the
+building where you sit. What you do before a meal, and after it. How you
+enter the toilet. What you do before you shower.
 
-One thing I especially loved was that most of the food comes from what
-the monastery grows itself. There's a real sense of connection between
-the work in the fields and what ends up on your plate afterward.
+And that's only part of it.
 
-## What's worth bringing?
+## The sesshin on the last day
 
-I'd recommend bringing:
+On the last day there's a ten-hour sesshin.
+
+Five hours in the morning. A break. Then another five.
+
+I don't think you can prepare for that in advance, and I'm not sure you
+need to.
+
+## What was hardest for me
+
+The long sittings, without a doubt.
+
+I wrote a separate piece about that part, because for me it was the most
+significant experience of the whole retreat — what happens when the pain
+arrives and there's nowhere to take it:
+[The Question That Stayed With Me — Pain During Meditation](/en/lessons/2026-08-03-the-question-that-stayed/)
+
+## What surprised me
+
+The gentleness, actually.
+
+Before I arrived I pictured a rigid monastery full of rules and
+regulations. What I met was something far more human. There's a clear
+structure and it doesn't bend — but the way people treated each other
+inside it was kind and patient.
+
+## The moments that stayed with me
+
+Looking back:
+
+- The work in the fields.
+- The landscape surrounding the monastery.
+- The small forms around everything.
+- And the simplicity of life for a few days.
+
+## Would I recommend it
+
+If you're curious what life at an active Zen monastery in Japan actually
+looks like — absolutely.
+
+You don't need much meditation experience. You do need openness, a
+willingness to do physical work, and plenty of curiosity.
+
+---
+
+## The practical details
+
+### Why Antaiji specifically
+
+There are quite a few Zen monasteries in Japan, but Antaiji is one of the
+few places that runs retreats specifically for practitioners from outside
+Japan. That was the main reason I chose it.
+
+### Getting there
+
+I came from Kyoto. The trip is about four hours by train to Hamasaka
+station, then a bus toward Tottori, and finally about an hour's walk to
+the monastery.
+
+Antaiji's website has detailed, up-to-date directions — worth using them
+before you travel.
+
+### Cost
+
+The retreat I attended cost 55,000 yen for five nights. The price may
+change, so it's always worth checking the official site.
+
+### What to bring
 
 - Comfortable clothes for meditation.
 - Clothes you don't mind getting dirty doing fieldwork.
@@ -73,44 +141,9 @@ I'd recommend bringing:
 
 Beyond that, you don't need much.
 
-## What surprised me?
+### Link
 
-The gentleness, actually.
-
-Before I arrived I imagined a very rigid monastery with lots of rules
-and regulations.
-
-In practice I felt an atmosphere far more human than I'd expected.
-There's a clear structure, but the way people treated each other was
-kind, patient, and not rigid at all.
-
-## What was hardest for me?
-
-The long meditation sittings, without a doubt.
-
-I actually wrote a separate piece about that part, because for me it
-was one of the most significant experiences of the retreat. If that
-interests you, you're welcome to read it: [The Question That Stayed With Me — Pain During Meditation](/en/lessons/2026-08-03-the-question-that-stayed/)
-
-## The moments that stayed with me
-
-Looking back, these are the moments I remember most vividly:
-
-- The work in the fields.
-- The landscape surrounding the monastery.
-- The ceremonies.
-- And the simplicity of life for a few days.
-
-## Would I recommend going?
-
-If you're curious to experience what life at a Zen monastery in Japan
-looks like, I'd absolutely recommend it.
-
-You don't need much meditation experience going in, but it does help to
-arrive with openness, a willingness to do physical work, and a lot of
-curiosity.
-
-For all the current information on retreats, registration dates, and
-how to get there, I'd recommend visiting Antaiji's official site:
+For current information on retreats, registration dates, and how to get
+there:
 
 [Antaiji's official site](https://www.antaiji.org/en/)
