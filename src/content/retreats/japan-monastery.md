@@ -1,6 +1,7 @@
 ---
 title: "ריטריט במנזר ביפן"
 place: "אנטאיג'י (Antaiji), יפן"
+year: 2026
 order: 3
 coverImage: "https://media.matanbrown.com/retreats/japan-monastery/cover.webp"
 coverImageAlt: "מסדרון במנזר זן ביפן"
