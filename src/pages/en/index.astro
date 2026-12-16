@@ -24,16 +24,6 @@ const PATH = [
     title: "The Eightfold Path",
     note: "The fourth of the four truths, and their practical side. Eight directions, not eight rules.",
   },
-  {
-    slug: "2026-08-15-the-three-marks-of-existence",
-    title: "The Three Marks of Existence",
-    note: "Impermanence, dukkha and non-self. Three invitations to look at experience before rushing to explain it.",
-  },
-  {
-    slug: "2026-08-15-buddhism-is-not-one-thing",
-    title: "Buddhism Is Not One Thing",
-    note: "From Theravada to Mahayana, from China to Japan. A short map — and where Zen sits inside it.",
-  },
 ];
 
 const lessons = (await getCollection("lessonsEn", ({ data }) => !data.draft)).sort(
@@ -56,7 +46,7 @@ const latest = lessons[0];
   <section class="path">
     <h2>An introduction to Buddhism</h2>
     <p class="intro">
-      If you've arrived with no background, this is the order I'd suggest. Five
+      If you've arrived with no background, this is the order I'd suggest. Three
       lessons, each of which also stands on its own.
     </p>
 
