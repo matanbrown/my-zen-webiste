@@ -4,3 +4,10 @@
 # respond directly - a redirect breaks verification, which is likely
 # why it "stopped suddenly" after being verified manually once before.
 /google573ecc33a1e62469.html /google573ecc33a1e62469.html 200
+
+# /start-here/ was a second orientation page alongside the home page. The home
+# page now carries the introduction itself, so this one retires rather than
+# drifting out of sync with it. 301, because it was in the sitemap and may be
+# indexed or linked from elsewhere.
+/start-here/* / 301
+/en/start-here/* /en/ 301

@@ -4,78 +4,114 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Enso from "../components/Enso.astro";
 import NewsletterSignup from "../components/NewsletterSignup.astro";
 
-const lessons = (await getCollection("lessons", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const inspirations = (await getCollection("inspirations", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// The home page is the front door: someone arriving from a shared link has
+// no idea where to begin, and a reverse-chronological feed drops them into
+// the middle of the path (a lesson on the Heart Sutra, say). So the body of
+// this page is an ordered introduction instead, starting where the tradition
+// does. The latest lesson gets one quiet line at the bottom — enough to show
+// the site is alive without competing with the path.
+//
+// This page absorbed what used to live at /start-here/, which now redirects
+// here (see public/_redirects). Keep it that way: the same orientation text
+// in two places, in two languages, is the thing that goes stale.
 
-const latestLessons = lessons.slice(0, 3);
-const latestInspiration = inspirations[0];
+// The path, in order. Each line says why this step comes where it does.
+const PATH = [
+  {
+    slug: "2026-08-04-who-was-the-buddha",
+    title: "מי היה הבודהה?",
+    note: "סיפור חייו של סידהארתה גאוטמה, מהארמון ועד ההתעוררות תחת עץ הבודהי. הכול מתחיל כאן.",
+  },
+  {
+    slug: "2026-08-06-the-four-noble-truths",
+    title: "ארבע האמיתות הנאצלות",
+    note: "הדרשה הראשונה שלו אחרי ההתעוררות, ולב התרגול הבודהיסטי. לא פילוסופיה — תיאור של חוויה.",
+  },
+  {
+    slug: "2026-08-07-the-eightfold-path",
+    title: "דרך השמונה",
+    note: "האמת הרביעית מתוך הארבע, והצד המעשי שלהן. שמונה כיוונים, לא שמונה חוקים.",
+  },
+];
+
+const lessons = (await getCollection("lessons", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const latest = lessons[0];
 ---
 
-<BaseLayout title="ללא מאמץ" description="שיעורים, שירה וסיפורי ריטריט בדרך הזן">
+<BaseLayout
+  title="ללא מאמץ"
+  description="מבוא לבודהיזם ולזן בעברית — מסיפור הבודהה וארבע האמיתות הנאצלות ועד התרגול היומיומי."
+>
   <section class="hero">
     <Enso size={140} />
     <h1>תרגול, לא תיאוריה.</h1>
-    <p class="eyebrow">שיעור זן חדש כל שבוע</p>
-    <p class="start-here-link"><a href="/start-here/">לא בטוחים מאיפה להתחיל? שלוש דרכים להיכנס ←</a></p>
+    <p class="eyebrow">בודהיזם וזן, בעברית</p>
   </section>
 
-  <section class="latest">
-    {latestLessons.map((lesson, i) => (
-      <div class="latest-item">
-        <div class="lesson-row">
-          {(lesson.data.avatarImage || lesson.data.coverImage) && (
-            <img
-              class="avatar"
-              src={lesson.data.avatarImage ?? lesson.data.coverImage}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-          <div class="lesson-text">
-            <p class="eyebrow">{i === 0 ? "השיעור האחרון" : "שיעור קודם"} · {lesson.data.date.toLocaleDateString("he-IL")}</p>
-            <h2><a href={`/lessons/${lesson.id}/`}>{lesson.data.title}</a></h2>
-            {lesson.data.summary && <p>{lesson.data.summary}</p>}
-          </div>
-        </div>
-      </div>
-    ))}
+  <section class="path">
+    <h2>מבוא לבודהיזם</h2>
+    <p class="intro">
+      אם הגעתם לכאן בלי רקע, זה הסדר שהייתי ממליץ עליו. שלושה שיעורים, כל אחד
+      עומד גם בפני עצמו.
+    </p>
 
-    {latestInspiration && (
-      <div class="latest-item">
-        <div class="lesson-row">
-          {latestInspiration.data.image && (
-            <img
-              class="avatar"
-              src={latestInspiration.data.image}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-          <div class="lesson-text">
-            <p class="eyebrow">השראה אחרונה</p>
-            <h2><a href={`/inspirations/${latestInspiration.id}/`}>{latestInspiration.data.title}</a></h2>
-            {latestInspiration.data.subtitle && <p>{latestInspiration.data.subtitle}</p>}
-          </div>
-        </div>
-      </div>
-    )}
+    <ol>
+      {
+        PATH.map((step) => (
+          <li>
+            <h3>
+              <a href={`/lessons/${step.slug}/`}>{step.title}</a>
+            </h3>
+            <p>{step.note}</p>
+          </li>
+        ))
+      }
+    </ol>
 
-    <p class="more-link"><a href="/lessons/">כל השיעורים ←</a></p>
+    <p class="after">
+      ומשם, אם זה מדבר אליכם:{" "}
+      <a href="/lessons/2026-08-15-what-is-a-bodhisattva/">מהו בודהיסטווה?</a>{" "}ו<a
+        href="/lessons/2026-08-19-the-heart-sutra/">סוטרת הלב</a
+      >.
+    </p>
+  </section>
+
+  <section class="doors">
+    <h2>או מכיוון אחר</h2>
+    <ul>
+      <li>
+        <a href="/lessons/2026-08-04-before-you-start-meditating/">רוצים פשוט להתחיל לתרגל</a>{" "}
+        — מה כדאי לדעת לפני הישיבה הראשונה, ומשם ל<a href="/practices/">תרגולים</a>.
+      </li>
+      <li>
+        <a href="/retreats/">רוצים לקרוא סיפור</a> — ריטריטים שעשיתי, ממנזר זן ביפן
+        ועד ארבעה ימי הליכה בקופנגן.
+      </li>
+    </ul>
   </section>
 
   <section class="explore">
     <p class="eyebrow">עוד באתר</p>
     <ul>
       <li><a href="/practices/">תרגולים</a> — תרגולי מדיטציה והליכה שאני מתרגל</li>
+      <li><a href="/library/">ספרייה</a> — ספרים, פודקאסטים ומקומות לתרגל</li>
       <li><a href="/poems/">שירה</a> — מילים קצרות, הרבה מרווח</li>
       <li><a href="/inspirations/">השראה</a> — מורים וכותבים שמלווים אותי</li>
-      <li><a href="/retreats/">ריטריטים</a> — סיפורים אישיים ממנזרים וריטריטים</li>
     </ul>
   </section>
+
+  {
+    latest && (
+      <p class="latest">
+        השיעור האחרון: <a href={`/lessons/${latest.id}/`}>{latest.data.title}</a>
+        <span class="date"> · {latest.data.date.toLocaleDateString("he-IL")}</span>
+        <span class="sep"> · </span>
+        <a href="/lessons/">כל השיעורים</a>
+      </p>
+    )
+  }
 
   <NewsletterSignup lang="he" />
 </BaseLayout>
@@ -93,45 +129,65 @@ const latestInspiration = inspirations[0];
     max-width: 16ch;
     font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
   }
-  .start-here-link {
-    margin-top: var(--space-2);
-    font-size: 0.9rem;
+  .hero .eyebrow {
+    margin-top: var(--space-1);
   }
 
-  .latest {
+  .path {
+    margin-top: var(--space-5);
+  }
+  .path .intro {
+    margin-top: var(--space-1);
+    color: var(--color-muted, inherit);
+  }
+  .path ol {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: var(--space-3) 0 0;
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
+  }
+  .path li {
+    counter-increment: step;
+    padding-inline-start: 2.2rem;
+    position: relative;
+  }
+  /* The number is decoration, not content — screen readers get the ordered
+     list semantics from <ol> itself. */
+  .path li::before {
+    content: counter(step);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.05em;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    opacity: 0.4;
+  }
+  .path li h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .path li p {
+    margin: 0.3em 0 0;
+    font-size: 0.95rem;
+  }
+  .path .after {
     margin-top: var(--space-3);
+    font-size: 0.95rem;
   }
-  .latest-item {
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--stone-line);
+
+  .doors {
+    margin-top: var(--space-5);
   }
-  .latest-item .lesson-row {
+  .doors ul {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 0;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: var(--space-2);
-  }
-  .latest-item .avatar {
-    inline-size: 56px;
-    block-size: 56px;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-  .latest-item .lesson-text {
-    min-width: 0;
-  }
-  .latest-item:first-child {
-    padding-top: 0;
-    border-top: none;
-  }
-  .latest-item h2 {
-    margin-top: var(--space-1);
-  }
-  .more-link {
-    margin-top: 0;
   }
 
   .explore {
@@ -148,5 +204,16 @@ const latestInspiration = inspirations[0];
   .explore a {
     font-family: var(--font-display);
     font-size: 1.05rem;
+  }
+
+  .latest {
+    margin-top: var(--space-5);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--stone-line);
+    font-size: 0.9rem;
+  }
+  .latest .date,
+  .latest .sep {
+    opacity: 0.6;
   }
 </style>
