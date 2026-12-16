@@ -4,78 +4,116 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Enso from "../../components/Enso.astro";
 import NewsletterSignup from "../../components/NewsletterSignup.astro";
 
-const lessons = (await getCollection("lessonsEn", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const inspirations = (await getCollection("inspirationsEn", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// See the Hebrew twin (src/pages/index.astro) for why this page is an ordered
+// introduction rather than a reverse-chronological feed. Keep the two in step:
+// same five steps, same order, same slugs.
 
-const latestLessons = lessons.slice(0, 3);
-const latestInspiration = inspirations[0];
+const PATH = [
+  {
+    slug: "2026-08-04-who-was-the-buddha",
+    title: "Who Was the Buddha?",
+    note: "The life of Siddhartha Gautama, from the palace to the awakening under the Bodhi tree. Everything starts here.",
+  },
+  {
+    slug: "2026-08-06-the-four-noble-truths",
+    title: "The Four Noble Truths",
+    note: "His first talk after the awakening, and the heart of Buddhist practice. Not philosophy — a description of experience.",
+  },
+  {
+    slug: "2026-08-07-the-eightfold-path",
+    title: "The Eightfold Path",
+    note: "The fourth of the four truths, and their practical side. Eight directions, not eight rules.",
+  },
+  {
+    slug: "2026-08-15-the-three-marks-of-existence",
+    title: "The Three Marks of Existence",
+    note: "Impermanence, dukkha and non-self. Three invitations to look at experience before rushing to explain it.",
+  },
+  {
+    slug: "2026-08-15-buddhism-is-not-one-thing",
+    title: "Buddhism Is Not One Thing",
+    note: "From Theravada to Mahayana, from China to Japan. A short map — and where Zen sits inside it.",
+  },
+];
+
+const lessons = (await getCollection("lessonsEn", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const latest = lessons[0];
 ---
 
-<BaseLayout title="Without Effort" description="Weekly lessons, poems, and retreat stories on the Zen path" lang="en">
+<BaseLayout
+  lang="en"
+  title="Without Effort"
+  description="An introduction to Buddhism and Zen — from the Buddha's life and the Four Noble Truths through to everyday practice."
+>
   <section class="hero">
     <Enso size={140} />
     <h1>Practice, not theory.</h1>
-    <p class="eyebrow">A new Zen lesson every week</p>
-    <p class="start-here-link"><a href="/en/start-here/">Not sure where to start? Three ways in ←</a></p>
+    <p class="eyebrow">Buddhism and Zen</p>
   </section>
 
-  <section class="latest">
-    {latestLessons.map((lesson, i) => (
-      <div class="latest-item">
-        <div class="lesson-row">
-          {(lesson.data.avatarImage || lesson.data.coverImage) && (
-            <img
-              class="avatar"
-              src={lesson.data.avatarImage ?? lesson.data.coverImage}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-          <div class="lesson-text">
-            <p class="eyebrow">{i === 0 ? "Latest lesson" : "Previous lesson"} · {lesson.data.date.toLocaleDateString("en-US")}</p>
-            <h2><a href={`/en/lessons/${lesson.id}/`}>{lesson.data.title}</a></h2>
-            {lesson.data.summary && <p>{lesson.data.summary}</p>}
-          </div>
-        </div>
-      </div>
-    ))}
+  <section class="path">
+    <h2>An introduction to Buddhism</h2>
+    <p class="intro">
+      If you've arrived with no background, this is the order I'd suggest. Five
+      lessons, each of which also stands on its own.
+    </p>
 
-    {latestInspiration && (
-      <div class="latest-item">
-        <div class="lesson-row">
-          {latestInspiration.data.image && (
-            <img
-              class="avatar"
-              src={latestInspiration.data.image}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-          <div class="lesson-text">
-            <p class="eyebrow">Latest inspiration</p>
-            <h2><a href={`/en/inspirations/${latestInspiration.id}/`}>{latestInspiration.data.title}</a></h2>
-            {latestInspiration.data.subtitle && <p>{latestInspiration.data.subtitle}</p>}
-          </div>
-        </div>
-      </div>
-    )}
+    <ol>
+      {
+        PATH.map((step) => (
+          <li>
+            <h3>
+              <a href={`/en/lessons/${step.slug}/`}>{step.title}</a>
+            </h3>
+            <p>{step.note}</p>
+          </li>
+        ))
+      }
+    </ol>
 
-    <p class="more-link"><a href="/en/lessons/">All lessons ←</a></p>
+    <p class="after">
+      And from there, if it speaks to you:
+      <a href="/en/lessons/2026-08-15-what-is-a-bodhisattva/">What Is a Bodhisattva?</a> and
+      <a href="/en/lessons/2026-08-19-the-heart-sutra/">The Heart Sutra</a>.
+    </p>
+  </section>
+
+  <section class="doors">
+    <h2>Or come at it another way</h2>
+    <ul>
+      <li>
+        <a href="/en/lessons/2026-08-04-before-you-start-meditating/">You just want to start practicing</a>
+        — what's worth knowing before the first sitting, and from there the <a href="/en/practices/">practices</a>.
+      </li>
+      <li>
+        <a href="/en/retreats/">You'd rather read a story</a> — retreats I've done, from a
+        Zen monastery in Japan to four days of walking on Koh Phangan.
+      </li>
+    </ul>
   </section>
 
   <section class="explore">
     <p class="eyebrow">Elsewhere on the site</p>
     <ul>
-      <li><a href="/en/practices/">Practices</a> — the meditation and walking practices I use</li>
-      <li><a href="/en/poems/">Poems</a> — short words, a lot of space</li>
-      <li><a href="/en/inspirations/">Inspirations</a> — teachers and writers who accompany me</li>
-      <li><a href="/en/retreats/">Retreats</a> — personal stories from monasteries and retreats</li>
+      <li><a href="/en/practices/">Practices</a> — the sitting and walking practices I do</li>
+      <li><a href="/en/library/">Library</a> — books, listening, and places to practice</li>
+      <li><a href="/en/poems/">Poems</a> — few words, a lot of space</li>
+      <li><a href="/en/inspirations/">Inspirations</a> — teachers and writers who stay with me</li>
     </ul>
   </section>
+
+  {
+    latest && (
+      <p class="latest">
+        Latest lesson: <a href={`/en/lessons/${latest.id}/`}>{latest.data.title}</a>
+        <span class="date"> · {latest.data.date.toLocaleDateString("en-GB")}</span>
+        <span class="sep"> · </span>
+        <a href="/en/lessons/">all lessons</a>
+      </p>
+    )
+  }
 
   <NewsletterSignup lang="en" />
 </BaseLayout>
@@ -91,46 +129,67 @@ const latestInspiration = inspirations[0];
   .hero h1 {
     margin-top: var(--space-2);
     max-width: 16ch;
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
   }
-  .start-here-link {
-    margin-top: var(--space-2);
-    font-size: 0.9rem;
+  .hero .eyebrow {
+    margin-top: var(--space-1);
   }
 
-  .latest {
+  .path {
+    margin-top: var(--space-5);
+  }
+  .path .intro {
+    margin-top: var(--space-1);
+    color: var(--color-muted, inherit);
+  }
+  .path ol {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: var(--space-3) 0 0;
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
+  }
+  .path li {
+    counter-increment: step;
+    padding-inline-start: 2.2rem;
+    position: relative;
+  }
+  /* The number is decoration, not content — screen readers get the ordered
+     list semantics from <ol> itself. */
+  .path li::before {
+    content: counter(step);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.05em;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    opacity: 0.4;
+  }
+  .path li h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .path li p {
+    margin: 0.3em 0 0;
+    font-size: 0.95rem;
+  }
+  .path .after {
     margin-top: var(--space-3);
+    font-size: 0.95rem;
   }
-  .latest-item {
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--stone-line);
+
+  .doors {
+    margin-top: var(--space-5);
   }
-  .latest-item .lesson-row {
+  .doors ul {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 0;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: var(--space-2);
-  }
-  .latest-item .avatar {
-    inline-size: 56px;
-    block-size: 56px;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-  .latest-item .lesson-text {
-    min-width: 0;
-  }
-  .latest-item:first-child {
-    padding-top: 0;
-    border-top: none;
-  }
-  .latest-item h2 {
-    margin-top: var(--space-1);
-  }
-  .more-link {
-    margin-top: 0;
   }
 
   .explore {
@@ -147,5 +206,16 @@ const latestInspiration = inspirations[0];
   .explore a {
     font-family: var(--font-display);
     font-size: 1.05rem;
+  }
+
+  .latest {
+    margin-top: var(--space-5);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--stone-line);
+    font-size: 0.9rem;
+  }
+  .latest .date,
+  .latest .sep {
+    opacity: 0.6;
   }
 </style>
