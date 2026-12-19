@@ -1,0 +1,117 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CommentsSection from "../../components/CommentsSection.astro";
+import SaveButton from "../../components/SaveButton.astro";
+import ShareButtons from "../../components/ShareButtons.astro";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("offTheCushion", ({ data }) => !data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+function estimateReadingMinutes(text) {
+  const words = (text ?? "").trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+const readingMinutes = estimateReadingMinutes(entry.body);
+
+const all = (await getCollection("offTheCushion", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.date.valueOf() - b.data.date.valueOf()
+);
+const i = all.findIndex((e) => e.id === entry.id);
+const prev = i > 0 ? all[i - 1] : null;
+const next = i < all.length - 1 ? all[i + 1] : null;
+
+const modifiedDate = entry.data.updated ?? entry.data.date;
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: entry.data.title,
+  description: entry.data.summary,
+  datePublished: entry.data.date.toISOString(),
+  dateModified: modifiedDate.toISOString(),
+  inLanguage: "he-IL",
+  url: `https://zen.matanbrown.com/off-the-cushion/${entry.id}/`,
+  author: {
+    "@type": "Person",
+    name: "מתן",
+    url: "https://zen.matanbrown.com/about/",
+  },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "ללא מאמץ", item: "https://zen.matanbrown.com/" },
+    { "@type": "ListItem", position: 2, name: "מחוץ לכרית", item: "https://zen.matanbrown.com/off-the-cushion/" },
+    { "@type": "ListItem", position: 3, name: entry.data.title, item: `https://zen.matanbrown.com/off-the-cushion/${entry.id}/` },
+  ],
+};
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.summary} jsonLd={[articleJsonLd, breadcrumbJsonLd]} image={entry.data.coverImage}>
+  <p class="eyebrow">
+    {entry.data.date.toLocaleDateString("he-IL")}
+    {" · "}קריאה של {readingMinutes} דק׳
+    {entry.data.updated && ` · עודכן ב-${entry.data.updated.toLocaleDateString("he-IL")}`}
+  </p>
+  <div class="title-row">
+    <h1>{entry.data.title}</h1>
+    <SaveButton collection="off-the-cushion" id={entry.id} lang="he" />
+  </div>
+
+  <div class="prose">
+    <Content />
+  </div>
+
+  {entry.data.coverImage && <img class="cover" src={entry.data.coverImage} alt={entry.data.coverImageAlt || entry.data.title} />}
+
+  <nav class="entry-nav" aria-label="ניווט בין רשומות">
+    {prev ? (
+      <a href={`/off-the-cushion/${prev.id}/`}>
+        <span class="eyebrow">← קודם</span>
+        <span>{prev.data.title}</span>
+      </a>
+    ) : <span />}
+    {next ? (
+      <a href={`/off-the-cushion/${next.id}/`} class="next">
+        <span class="eyebrow">הבא →</span>
+        <span>{next.data.title}</span>
+      </a>
+    ) : <span />}
+  </nav>
+
+  <ShareButtons title={entry.data.title} lang="he" />
+
+  <p><a href="/off-the-cushion/">← הכל ב״מחוץ לכרית״</a></p>
+
+  <CommentsSection lang="he" />
+</BaseLayout>
+
+<style>
+  .cover { width: 100%; max-width: var(--measure); border-radius: 4px; margin-top: var(--space-3); }
+  .entry-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--stone-line);
+  }
+  .entry-nav a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-decoration: none;
+    color: inherit;
+    max-width: 45%;
+  }
+  .entry-nav .next { text-align: end; margin-inline-start: auto; }
+  .entry-nav a:hover span:last-child { color: var(--indigo); }
+</style>

@@ -5,10 +5,12 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 
 const lessons = await getCollection("lessonsEn", ({ data }) => !data.draft);
 const practices = await getCollection("practicesEn", ({ data }) => !data.draft);
+const offTheCushion = await getCollection("offTheCushionEn", ({ data }) => !data.draft);
 
 const catalog = [
   ...lessons.map((e) => ({ collection: "lessons", id: e.id, title: e.data.title, summary: e.data.summary ?? "", url: `/en/lessons/${e.id}/` })),
   ...practices.map((e) => ({ collection: "practices", id: e.id, title: e.data.title, summary: e.data.subtitle ?? "", url: `/en/practices/${e.id}/` })),
+  ...offTheCushion.map((e) => ({ collection: "off-the-cushion", id: e.id, title: e.data.title, summary: e.data.summary ?? "", url: `/en/off-the-cushion/${e.id}/` })),
 ];
 ---
 
