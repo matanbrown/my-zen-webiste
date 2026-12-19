@@ -48,9 +48,9 @@ const NAV: [string, string][] = isEn
       ["/en/inspirations/", "Inspirations"],
       ["/en/library/", "Library"],
       ["/en/retreats/", "Retreats"],
+      ["/en/off-the-cushion/", "Off the Cushion"],
       ["/en/about/", "About"],
       ["/en/contact/", "Contact"],
-      ["/en/saved/", "Saved"],
     ]
   : [
       ["/lessons/", "שיעורים"],
@@ -58,9 +58,9 @@ const NAV: [string, string][] = isEn
       ["/inspirations/", "השראה"],
       ["/library/", "ספרייה"],
       ["/retreats/", "ריטריטים"],
+      ["/off-the-cushion/", "מחוץ לכרית"],
       ["/about/", "אודות"],
       ["/contact/", "צור קשר"],
-      ["/saved/", "שמורים"],
     ];
 ---
 
@@ -246,6 +246,8 @@ const NAV: [string, string][] = isEn
         <hr class="rule" />
         <p class="eyebrow">
           zen.matanbrown.com
+          {" · "}
+          <a href={isEn ? "/en/saved/" : "/saved/"}>{isEn ? "Saved" : "שמורים"}</a>
           {" · "}
           <a href={isEn ? "/en/privacy/" : "/privacy/"}>{isEn ? "Privacy" : "פרטיות"}</a>
         </p>

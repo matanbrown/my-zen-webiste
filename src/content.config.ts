@@ -134,6 +134,28 @@ const library = defineCollection({
   }),
 });
 
+// "מחוץ לכרית" / "Off the Cushion" — first-person writing about practice as it
+// meets ordinary life. Deliberately separate from `lessons`: a lesson explains
+// a Buddhist idea to the reader, an entry here is Matan's own account and only
+// borrows an idea where his experience actually ran into one.
+//
+// No `tags` field on purpose. The lesson tag pages build their URL from the
+// translated tag (/lessons/tags/<Hebrew>/ vs /en/lessons/tags/<English>/), so
+// they are the one place the he/en 1:1 path mirror breaks and the language
+// switcher 404s. Not reproducing that here.
+const offTheCushion = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/off-the-cushion" }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string().optional(),
+    updated: z.coerce.date().optional(),
+    coverImage: z.string().optional(),
+    coverImageAlt: z.string().optional(), // describe what's actually in the image; falls back to title
+    draft: z.boolean().default(false),
+  }),
+});
+
 // ---------------------------------------------------------------------------
 // English mirrors. Same schemas, same IDs/slugs as their Hebrew counterparts
 // (so the language switcher can map /x/slug/ <-> /en/x/slug/ directly),
@@ -165,9 +187,14 @@ const practicesEn = defineCollection({
   schema: practices.schema,
 });
 
+const offTheCushionEn = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/en/off-the-cushion" }),
+  schema: offTheCushion.schema,
+});
+
 const libraryEn = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/en/library" }),
   schema: library.schema,
 });
 
-export const collections = { lessons, poems, retreats, inspirations, practices, library, lessonsEn, poemsEn, retreatsEn, inspirationsEn, practicesEn, libraryEn };
+export const collections = { lessons, poems, retreats, inspirations, practices, library, offTheCushion, lessonsEn, poemsEn, retreatsEn, inspirationsEn, practicesEn, libraryEn, offTheCushionEn };

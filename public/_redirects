@@ -11,3 +11,9 @@
 # indexed or linked from elsewhere.
 /start-here/* / 301
 /en/start-here/* /en/ 301
+
+# "זן בחיי היום יום" moved out of /lessons/ into the new /off-the-cushion/
+# section and was renamed to "המסיבה והחץ השני". It was in the sitemap and is
+# linked from the homepage history, so the old path keeps working.
+/lessons/2026-07-28-zen-in-daily-life/ /off-the-cushion/2026-07-28-the-party-and-the-second-arrow/ 301
+/en/lessons/2026-07-28-zen-in-daily-life/ /en/off-the-cushion/2026-07-28-the-party-and-the-second-arrow/ 301

@@ -1,5 +1,5 @@
 ---
-title: "Zen in Everyday Life"
+title: "The Party and the Second Arrow"
 date: 2026-07-28
 summary: "What happens when you leave a meditation retreat in the middle to go to a party — and the gap between the story we tell ourselves and the experience itself."
 draft: false
