@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const entries = (await getCollection("offTheCushionEn", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout
+  lang="en"
+  title="Off the Cushion"
+  description="First-person writing about practice as it meets ordinary life — what happens once you get up."
+>
+  <p class="eyebrow">First person</p>
+  <h1>Off the Cushion</h1>
+
+  <p class="intro">
+    The lessons on this site explain ideas. Here I write about what happens once
+    I get up from the cushion, and about the ideas only where my own life
+    actually ran into them.
+  </p>
+
+  <div class="list">
+    {entries.map((entry) => (
+      <article class="card">
+        <p class="eyebrow">{entry.data.date.toLocaleDateString("en-GB")}</p>
+        <h2><a href={`/en/off-the-cushion/${entry.id}/`}>{entry.data.title}</a></h2>
+        {entry.data.summary && <p>{entry.data.summary}</p>}
+      </article>
+    ))}
+  </div>
+
+  {entries.length === 0 && <p>Nothing here yet — soon.</p>}
+</BaseLayout>
+
+<style>
+  .intro { max-width: var(--measure); color: var(--ink-soft); }
+  .list { margin-top: var(--space-4); }
+</style>
