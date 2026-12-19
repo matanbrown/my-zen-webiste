@@ -1,6 +1,8 @@
 ---
 title: "The Second Arrow: A Buddhist Parable About Suffering"
 date: 2026-12-19
+coverImage: "https://media.matanbrown.com/lessons/2026-12-19-the-second-arrow/cover.webp"
+coverImageAlt: "An illustration of a ringed target with two arrows struck at the same point at its centre, one dark blue and one red"
 summary: "Losing the wallet is one arrow. Everything we add on top of it afterwards is a second arrow, and a third, and a fourth."
 draft: false
 ---

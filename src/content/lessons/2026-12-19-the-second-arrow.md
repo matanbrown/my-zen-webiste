@@ -1,6 +1,8 @@
 ---
 title: "החץ השני: משל בודהיסטי על סבל"
 date: 2026-12-19
+coverImage: "https://media.matanbrown.com/lessons/2026-12-19-the-second-arrow/cover.webp"
+coverImageAlt: "איור של מטרה בעיגולים, ושני חצים נעוצים באותה נקודה במרכזה: אחד כחול כהה ואחד אדום"
 summary: "אובדן הארנק הוא חץ אחד. כל מה שאנחנו מוסיפים עליו אחר כך הוא חץ שני, שלישי ורביעי."
 draft: false
 ---
