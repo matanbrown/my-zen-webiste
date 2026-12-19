@@ -152,6 +152,7 @@ const offTheCushion = defineCollection({
     updated: z.coerce.date().optional(),
     coverImage: z.string().optional(),
     coverImageAlt: z.string().optional(), // describe what's actually in the image; falls back to title
+    avatarImage: z.string().optional(), // square crop for small circular thumbnails; currently unused by any template, kept so moved entries don't lose it
     draft: z.boolean().default(false),
   }),
 });
