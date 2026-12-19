@@ -27,7 +27,7 @@ In Buddhist teaching there is a short discourse called the Sallatha Sutta, the A
 
 "Like a person struck with an arrow, only to be struck with a second arrow."
 
-The discourse describes two arrows: the first is the pain that comes with the loss. The second is everything the mind adds on top of it — "how is this happening to me again", "I'm irresponsible".
+The discourse describes two arrows: the first is the pain that comes with the loss. The second is everything the mind adds on top of it: "how is this happening to me again", "I'm irresponsible".
 
 Sometimes the two arrows arrive almost together. But when you listen, you can tell them apart: one is the pain of what happened; the other is the story I tell myself about what happened.
 
