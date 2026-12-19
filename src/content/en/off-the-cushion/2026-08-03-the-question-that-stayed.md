@@ -1,7 +1,7 @@
 ---
 title: "The Question That Stayed With Me"
 date: 2026-08-03
-summary: "Pain during meditation"
+summary: "One question that came up on a hard night at a monastery, and followed me into the fields, to my teacher, and into another retreat."
 coverImage: "https://media.matanbrown.com/lessons/2026-08-03-the-question-that-stayed/cover.jpg"
 coverImageAlt: "An open notebook with a handwritten line, a candle, a mountain view in the background, and a question mark on a screen"
 avatarImage: "https://media.matanbrown.com/lessons/2026-08-03-the-question-that-stayed/avatar.jpg"
