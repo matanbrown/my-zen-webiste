@@ -13,7 +13,7 @@ const lessons = (await getCollection("lessons", ({ data }) => !data.draft && dat
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<BaseLayout title={`תגית: ${tag}`} description={`שיעורים מתויגים ב-${tag}`}>
+<BaseLayout title={`תגית: ${tag}`} description={`שיעורים מתויגים ב-${tag}`} noindex>
   <p class="eyebrow">תגית</p>
   <h1>{tag}</h1>
 

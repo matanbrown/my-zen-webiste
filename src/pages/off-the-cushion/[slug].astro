@@ -70,7 +70,7 @@ const breadcrumbJsonLd = {
     <Content />
   </div>
 
-  {entry.data.coverImage && <img class="cover" src={entry.data.coverImage} alt={entry.data.coverImageAlt || entry.data.title} />}
+  {entry.data.coverImage && <img class="cover" src={entry.data.coverImage} alt={entry.data.coverImageAlt || entry.data.title} loading="lazy" decoding="async" />}
 
   <nav class="entry-nav" aria-label="ניווט בין רשומות">
     {prev ? (
