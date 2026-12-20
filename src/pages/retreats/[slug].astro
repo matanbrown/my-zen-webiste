@@ -19,7 +19,7 @@ const description = `${entry.data.place}${entry.data.year ? " · " + entry.data.
   <h1>{entry.data.title}</h1>
   {entry.data.coverImage && (
     <figure class="cover-figure">
-      <img class="cover" src={entry.data.coverImage} alt={entry.data.coverImageAlt || entry.data.title} />
+      <img class="cover" src={entry.data.coverImage} alt={entry.data.coverImageAlt || entry.data.title} loading="eager" fetchpriority="high" decoding="async" />
       {entry.data.coverImageCredit && <figcaption>{entry.data.coverImageCredit}</figcaption>}
     </figure>
   )}

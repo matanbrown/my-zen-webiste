@@ -8,6 +8,10 @@ export default defineConfig({
   site: 'https://zen.matanbrown.com',
   integrations: [
     sitemap({
+      // The lesson tag pages are noindexed: their path is built from the
+      // *translated* tag, so a Hebrew tag page has no /en/ twin. Listing them
+      // here would hand Google URLs it is told not to index.
+      filter: (page) => !page.includes('/lessons/tags/'),
       i18n: {
         defaultLocale: 'he',
         locales: {

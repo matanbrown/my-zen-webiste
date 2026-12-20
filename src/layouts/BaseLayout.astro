@@ -10,8 +10,17 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Root-relative path to a page-specific OG/Twitter image (e.g. a lesson's coverImage). Defaults to the sitewide /og-image.png. */
   image?: string;
+  /**
+   * Keep this page out of search indexes. For generated listing pages that have
+   * no he/en twin — the lesson tag pages build their path from the *translated*
+   * tag ("סוטרת הלב" vs "Heart Sutra"), so /en/lessons/tags/<Hebrew tag>/ is a
+   * 404. Emitting hreflang to a URL that doesn't exist is worse than not
+   * emitting it, so noindex also suppresses the hreflang links and the language
+   * switcher on that page.
+   */
+  noindex?: boolean;
 }
-const { title, description, lang = "he", jsonLd, image = "/og-image.png" } = Astro.props;
+const { title, description, lang = "he", jsonLd, image = "/og-image.png", noindex = false } = Astro.props;
 const ogImageUrl = new URL(image, Astro.site);
 const isEn = lang === "en";
 
@@ -89,9 +98,14 @@ const NAV: [string, string][] = isEn
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="he" href={isEn ? otherLangUrl : canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={isEn ? canonicalUrl : otherLangUrl} />
-    <link rel="alternate" hreflang="x-default" href={isEn ? otherLangUrl : canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="he" href={isEn ? otherLangUrl : canonicalUrl} />
+        <link rel="alternate" hreflang="en" href={isEn ? canonicalUrl : otherLangUrl} />
+        <link rel="alternate" hreflang="x-default" href={isEn ? otherLangUrl : canonicalUrl} />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -224,9 +238,11 @@ const NAV: [string, string][] = isEn
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
             </svg>
           </button>
-          <a href={otherLangUrl.pathname} class="lang-switch" hreflang={isEn ? "he" : "en"}>
-            {isEn ? "עברית" : "English"}
-          </a>
+          {!noindex && (
+            <a href={otherLangUrl.pathname} class="lang-switch" hreflang={isEn ? "he" : "en"}>
+              {isEn ? "עברית" : "English"}
+            </a>
+          )}
           <button
             id="nav-toggle"
             class="nav-toggle"
