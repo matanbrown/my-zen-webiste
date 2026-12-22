@@ -171,12 +171,15 @@ const INSTAGRAM = "https://www.instagram.com/matan.zen/";
       }
     });
 
-    // Wait out the cookie banner rather than skipping the invitation entirely.
-    var tries = 0;
+    // Wait out the cookie banner rather than stacking two things on the reader.
+    // The banner is up on every first visit, so a short wait meant most new
+    // visitors never saw this at all — keep checking for as long as someone
+    // plausibly stays on the page.
+    var deadline = Date.now() + 10 * 60 * 1000;
     function arm() {
       if (!cookieBannerVisible()) return open();
-      if (++tries > 12) return;
-      setTimeout(arm, 5000);
+      if (Date.now() > deadline) return;
+      setTimeout(arm, 2000);
     }
     setTimeout(arm, DELAY_MS);
   })();
@@ -246,4 +249,10 @@ const INSTAGRAM = "https://www.instagram.com/matan.zen/";
   #np-status:empty { display: none; }
   .np-social { margin: var(--space-2) 0 0; font-size: 0.85rem; color: var(--stone-text); }
   .hp { position: absolute; left: -9999px; }
+  /* BaseLayout keeps .sr-only inside its own scoped styles, so it does not
+     reach this component — the close button's label showed as plain text. */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
 </style>
