@@ -1,0 +1,249 @@
+---
+/**
+ * A single, quiet invitation to the mailing list.
+ *
+ * Deliberately NOT shown on the home page: the full signup form already sits
+ * there, and asking in a dialog for something visible on the same screen reads
+ * as noise. That also keeps us to one Turnstile widget per page.
+ *
+ * What it remembers, and what it can't: subscribers live in Resend and a
+ * visitor here is anonymous, so the site cannot look anyone up. All it can do
+ * is mark this browser — after a successful signup (never ask again), after a
+ * dismissal (don't ask again for a week), or when someone arrives from a
+ * newsletter link carrying ?ns=1. A subscriber on a different browser will
+ * still be asked once.
+ */
+interface Props {
+  lang?: "he" | "en";
+}
+const { lang = "he" } = Astro.props;
+const isEn = lang === "en";
+const TURNSTILE_SITE_KEY = "0x4AAAAAAD_AbQsAare0umvG";
+const INSTAGRAM = "https://www.instagram.com/matan.zen/";
+---
+
+<div id="np-root" class="np-root" hidden dir={isEn ? "ltr" : "rtl"}>
+  <div class="np-backdrop" data-np-close></div>
+  <div class="np-card" role="dialog" aria-modal="true" aria-labelledby="np-title">
+    <button class="np-close" type="button" data-np-close>
+      <span class="sr-only">{isEn ? "Close" : "סגירה"}</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+
+    <p class="eyebrow" id="np-title">{isEn ? "New lessons by email" : "שיעורים חדשים במייל"}</p>
+    <p class="np-body">
+      {isEn
+        ? "A short piece every week or two, on practice and what it meets. No more than that."
+        : "פעם בשבוע או שבועיים, טקסט קצר על תרגול ועל מה שהוא פוגש. לא יותר מזה."}
+    </p>
+
+    <form id="np-form" novalidate>
+      <input
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder={isEn ? "you@example.com" : "האימייל שלך"}
+        aria-label={isEn ? "Email address" : "כתובת אימייל"}
+      />
+      <div class="hp" aria-hidden="true">
+        <label>{isEn ? "Website" : "אתר"}<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <div id="np-turnstile"></div>
+      <button type="submit">{isEn ? "Subscribe" : "הרשמה"}</button>
+    </form>
+    <p id="np-status" role="status" class="eyebrow"></p>
+
+    <p class="np-social">
+      {isEn ? "Or follow the practice on " : "או לעקוב אחרי התרגול ב"}
+      <a href={INSTAGRAM} rel="noopener" target="_blank">{isEn ? "Instagram" : "אינסטגרם"}</a>
+    </p>
+  </div>
+</div>
+
+<script is:inline define:vars={{ TURNSTILE_SITE_KEY }}>
+  (function () {
+    var KEY_SUB = "newsletter_subscribed";
+    var KEY_DISMISS = "newsletter_dismissed_at";
+    var DISMISS_DAYS = 7;
+    var DELAY_MS = 20000;
+
+    var root = document.getElementById("np-root");
+    if (!root) return;
+
+    function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+    // Arriving from a link in the newsletter itself: this browser is a subscriber.
+    if (new URLSearchParams(location.search).get("ns") === "1") store(KEY_SUB, "1");
+
+    // The home page carries the real form; never ask there.
+    var path = location.pathname.replace(/\/+$/, "");
+    if (path === "" || path === "/en") return;
+
+    if (read(KEY_SUB)) return;
+    var dismissed = parseInt(read(KEY_DISMISS) || "0", 10);
+    if (dismissed && Date.now() - dismissed < DISMISS_DAYS * 864e5) return;
+
+    var lastFocus = null;
+
+    function cookieBannerVisible() {
+      var b = document.getElementById("cookie-banner");
+      return !!(b && !b.hidden);
+    }
+
+    function loadTurnstile(cb) {
+      if (window.turnstile) return cb();
+      var s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.onload = cb;
+      document.head.appendChild(s);
+    }
+
+    function open() {
+      lastFocus = document.activeElement;
+      root.hidden = false;
+      loadTurnstile(function () {
+        try { window.turnstile.render("#np-turnstile", { sitekey: TURNSTILE_SITE_KEY }); } catch (e) {}
+      });
+      var email = root.querySelector("input[name=email]");
+      if (email) email.focus();
+      document.addEventListener("keydown", onKey);
+    }
+
+    function close(remember) {
+      root.hidden = true;
+      document.removeEventListener("keydown", onKey);
+      if (remember) store(KEY_DISMISS, String(Date.now()));
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    function onKey(e) { if (e.key === "Escape") close(true); }
+
+    root.querySelectorAll("[data-np-close]").forEach(function (el) {
+      el.addEventListener("click", function () { close(true); });
+    });
+
+    // Keep focus inside the dialog while it is open.
+    root.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var f = root.querySelectorAll("button, [href], input:not([tabindex='-1'])");
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    var form = document.getElementById("np-form");
+    var status = document.getElementById("np-status");
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      status.textContent = root.dir === "ltr" ? "Sending…" : "שולח…";
+      var data = new FormData(form);
+      try {
+        var res = await fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            email: data.get("email"),
+            website: data.get("website"),
+            turnstileToken: data.get("cf-turnstile-response"),
+            lang: root.dir === "ltr" ? "en" : "he",
+          }),
+        });
+        if (res.ok) {
+          store(KEY_SUB, "1");
+          status.textContent = root.dir === "ltr" ? "You're in. Thank you." : "נרשמת. תודה.";
+          setTimeout(function () { close(false); }, 1800);
+        } else {
+          btn.disabled = false;
+          status.textContent = root.dir === "ltr" ? "That didn't go through. Try again?" : "משהו לא עבר. לנסות שוב?";
+          if (window.turnstile) window.turnstile.reset();
+        }
+      } catch (e) {
+        btn.disabled = false;
+        status.textContent = root.dir === "ltr" ? "That didn't go through. Try again?" : "משהו לא עבר. לנסות שוב?";
+      }
+    });
+
+    // Wait out the cookie banner rather than skipping the invitation entirely.
+    var tries = 0;
+    function arm() {
+      if (!cookieBannerVisible()) return open();
+      if (++tries > 12) return;
+      setTimeout(arm, 5000);
+    }
+    setTimeout(arm, DELAY_MS);
+  })();
+</script>
+
+<style>
+  .np-root { position: fixed; inset: 0; z-index: 60; }
+  .np-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.32); }
+  .np-card {
+    position: absolute;
+    inset-inline: var(--space-2);
+    bottom: var(--space-2);
+    max-width: 26rem;
+    margin-inline: auto;
+    background: var(--paper-raised);
+    border: 1px solid var(--stone-line);
+    border-radius: 10px;
+    padding: var(--space-3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+    animation: np-rise 0.28s ease-out;
+  }
+  @media (min-width: 640px) {
+    .np-card {
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+      animation: np-fade 0.2s ease-out;
+    }
+  }
+  @keyframes np-rise { from { transform: translateY(1rem); opacity: 0; } }
+  @keyframes np-fade { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .np-card { animation: none; } }
+
+  .np-close {
+    position: absolute;
+    inset-inline-end: 0.5rem;
+    top: 0.5rem;
+    background: none;
+    border: 0;
+    color: var(--stone-text);
+    cursor: pointer;
+    padding: 0.35rem;
+    line-height: 0;
+  }
+  .np-close:hover { color: var(--ink); }
+  .np-body { margin: 0.4rem 0 var(--space-2); font-size: 0.92rem; max-width: none; color: var(--ink-soft); }
+  #np-form { display: flex; flex-direction: column; gap: var(--space-2); }
+  #np-form input[type="email"] {
+    font: inherit;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--stone-line);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  #np-form button[type="submit"] {
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  #np-form button[type="submit"]:hover { background: var(--seal); border-color: var(--seal); }
+  #np-status:empty { display: none; }
+  .np-social { margin: var(--space-2) 0 0; font-size: 0.85rem; color: var(--stone-text); }
+  .hp { position: absolute; left: -9999px; }
+</style>
