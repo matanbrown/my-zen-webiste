@@ -18,7 +18,11 @@
 const SEGMENT_ID = "afd064d4-2ba4-47a9-9179-7dc0fd677c59"; // "zen website newsletter" segment
 const FROM = "ללא מאמץ · Without Effort <hello@zen.matanbrown.com>";
 
-export async function onRequestPost({ request, env }) {
+// Where the "someone subscribed" heads-up goes. Server-side only, like the
+// same address in /api/contact — it never reaches any client-side code.
+const NOTIFY = "matan@matanbrown.com";
+
+export async function onRequestPost({ request, env, waitUntil }) {
   try {
     const contentType = request.headers.get("content-type") || "";
     if (!contentType.includes("application/json")) {
@@ -83,6 +87,7 @@ export async function onRequestPost({ request, env }) {
       await sendWelcomeEmail({ apiKey: env.RESEND_API_KEY, email, isEn, unsubSecret: env.UNSUB_SECRET }).catch((err) => {
         console.error("welcome email failed:", err);
       });
+      queueNotification({ waitUntil, env, email, isEn, resubscribed: true });
       return jsonResponse({ ok: true });
     }
 
@@ -105,6 +110,7 @@ export async function onRequestPost({ request, env }) {
         // couldn't be sent — the subscription itself already succeeded.
         console.error("welcome email failed:", err);
       });
+      queueNotification({ waitUntil, env, email, isEn, resubscribed: false });
       return jsonResponse({ ok: true });
     }
 
@@ -177,6 +183,36 @@ async function sendWelcomeEmail({ apiKey, email, isEn, unsubSecret }) {
       headers: {
         "List-Unsubscribe": `<${unsubscribeUrl}>`,
       },
+    }),
+  });
+}
+
+// The heads-up is for Matan, not for the person signing up, so it must never
+// slow their response down or surface as an error. waitUntil lets it finish
+// after the response is already on its way; without it we still fire the
+// request and simply don't await it.
+function queueNotification({ waitUntil, env, email, isEn, resubscribed }) {
+  const p = notifySignup({ apiKey: env.RESEND_API_KEY, email, isEn, resubscribed }).catch((err) => {
+    console.error("signup notification failed:", err);
+  });
+  if (typeof waitUntil === "function") waitUntil(p);
+}
+
+async function notifySignup({ apiKey, email, isEn, resubscribed }) {
+  if (!apiKey) return;
+  const what = resubscribed ? "נרשם מחדש" : "נרשם חדש";
+  const lang = isEn ? "האתר באנגלית" : "האתר בעברית";
+  await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      from: FROM,
+      to: [NOTIFY],
+      subject: `${what} לרשימת התפוצה: ${email}`,
+      text: `${email}\n${lang}\n\nרשימת הנרשמים: https://resend.com/audiences`,
     }),
   });
 }
