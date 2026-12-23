@@ -1,4 +1,5 @@
 ---
+updated: 2026-08-19
 title: "Vipassana, February 2019"
 place: "Dhamma Pamoda, near Kibbutz Deganya Bet"
 year: 2019

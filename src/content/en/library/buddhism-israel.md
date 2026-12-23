@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 kind: "read"
 title: "Buddhism in Israel"
 subtitle: "A library, translated suttas, and an events board — a volunteer project."

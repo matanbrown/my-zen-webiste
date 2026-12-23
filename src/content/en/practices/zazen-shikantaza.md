@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-23
 title: "Zazen Shikantaza Meditation"
 order: 1
 coverImage: "https://media.matanbrown.com/practices/shikantaza/cover.webp"

@@ -1,4 +1,5 @@
 ---
+updated: 2026-08-19
 title: "שוטטות"
 order: 3
 coverImage: "https://media.matanbrown.com/practices/shotetut/cover.webp"

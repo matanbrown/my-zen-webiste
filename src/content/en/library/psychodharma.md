@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 kind: "practice"
 title: "Psychodharma"
 subtitle: "A school for Buddhist study and meditation, pay-what-you-can."

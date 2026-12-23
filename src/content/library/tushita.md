@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 kind: "practice"
 title: "תושיטה"
 subtitle: "מרכז מדיטציה ביערות מעל דרמסלה."

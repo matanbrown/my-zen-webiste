@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 kind: "practice"
 title: "Tovana"
 subtitle: "Israel's insight-meditation (Vipassana) association."
