@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 title: "A Retreat at a Monastery in Japan"
 place: "Antaiji, Japan"
 year: 2026

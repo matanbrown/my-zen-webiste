@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 title: "Inner Walk — Walking Meditation Retreat on Koh Phangan"
 subtitle: "What Inner Walk is, how the Koh Phangan retreat works, and a personal review of the practice"
 order: 2

@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 kind: "book"
 title: "Pema Chödrön in Hebrew"
 author: "Pema Chödrön"

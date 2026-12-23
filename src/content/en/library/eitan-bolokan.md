@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 kind: "read"
 title: "Eitan Bolokan's blog"
 author: "Eitan Bolokan"

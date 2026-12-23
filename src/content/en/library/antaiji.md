@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 kind: "practice"
 title: "Antaiji"
 subtitle: "A Sōtō monastery in Japan — \"Zen without additions or modifications.\""

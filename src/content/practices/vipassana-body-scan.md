@@ -1,4 +1,5 @@
 ---
+updated: 2026-08-19
 title: "מדיטציית ויפאסנה סריקת הגוף"
 order: 5
 draft: true

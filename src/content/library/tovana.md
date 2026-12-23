@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 kind: "practice"
 title: "תובנה"
 subtitle: "עמותה ישראלית למדיטציית ויפאסנה."
