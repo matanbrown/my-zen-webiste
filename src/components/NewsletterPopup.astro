@@ -156,10 +156,16 @@ const INSTAGRAM = "https://www.instagram.com/matan.zen/";
             lang: root.dir === "ltr" ? "en" : "he",
           }),
         });
-        if (res.ok) {
+        var result = await res.json().catch(function () { return {}; });
+        if (res.ok && result.ok) {
+          // The endpoint tells us when the address is already on the list, so a
+          // subscriber who was asked anyway gets the right answer — and either
+          // way this browser is never asked again.
           store(KEY_SUB, "1");
-          status.textContent = root.dir === "ltr" ? "You're in. Thank you." : "נרשמת. תודה.";
-          setTimeout(function () { close(false); }, 1800);
+          status.textContent = result.alreadySubscribed
+            ? (root.dir === "ltr" ? "You're already on the list." : "אתה כבר ברשימה.")
+            : (root.dir === "ltr" ? "You're in. Thank you." : "נרשמת. תודה.");
+          setTimeout(function () { close(false); }, 2200);
         } else {
           btn.disabled = false;
           status.textContent = root.dir === "ltr" ? "That didn't go through. Try again?" : "משהו לא עבר. לנסות שוב?";
