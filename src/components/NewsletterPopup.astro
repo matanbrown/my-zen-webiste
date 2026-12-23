@@ -165,7 +165,9 @@ const INSTAGRAM = "https://www.instagram.com/matan.zen/";
           status.textContent = result.alreadySubscribed
             ? (root.dir === "ltr" ? "You're already on the list." : "אתה כבר ברשימה.")
             : (root.dir === "ltr" ? "You're in. Thank you." : "נרשמת. תודה.");
-          setTimeout(function () { close(false); }, 2200);
+          // The card stays open after a successful signup. Only the reader
+          // closes it, so the confirmation is never taken off the screen
+          // before they have read it.
         } else {
           btn.disabled = false;
           status.textContent = root.dir === "ltr" ? "That didn't go through. Try again?" : "משהו לא עבר. לנסות שוב?";
