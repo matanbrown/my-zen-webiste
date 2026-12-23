@@ -25,9 +25,9 @@ const INSTAGRAM = "https://www.instagram.com/matan.zen/";
 <div id="np-root" class="np-root" hidden dir={isEn ? "ltr" : "rtl"}>
   <div class="np-backdrop" data-np-close></div>
   <div class="np-card" role="dialog" aria-modal="true" aria-labelledby="np-title">
-    <button class="np-close" type="button" data-np-close>
+    <button class="np-close" type="button" data-np-close title={isEn ? "Close" : "סגירה"}>
       <span class="sr-only">{isEn ? "Close" : "סגירה"}</span>
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
         <path d="M6 6l12 12M18 6L6 18"></path>
       </svg>
     </button>
@@ -223,16 +223,33 @@ const INSTAGRAM = "https://www.instagram.com/matan.zen/";
 
   .np-close {
     position: absolute;
-    inset-inline-end: 0.5rem;
-    top: 0.5rem;
-    background: none;
-    border: 0;
-    color: var(--stone-text);
+    inset-inline-end: 0.6rem;
+    top: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: var(--paper);
+    border: 1px solid var(--stone-line);
+    border-radius: 50%;
+    color: var(--ink-soft);
     cursor: pointer;
-    padding: 0.35rem;
+    padding: 0;
     line-height: 0;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
-  .np-close:hover { color: var(--ink); }
+  .np-close:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .np-close:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .np-close { transition: none; }
+  }
   .np-body { margin: 0.4rem 0 var(--space-2); font-size: 0.92rem; max-width: none; color: var(--ink-soft); }
   #np-form { display: flex; flex-direction: column; gap: var(--space-2); }
   #np-form input[type="email"] {
