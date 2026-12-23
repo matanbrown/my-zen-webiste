@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 kind: "listen"
 title: "What the Buddha Taught"
 author: "Essence of Life Radio"

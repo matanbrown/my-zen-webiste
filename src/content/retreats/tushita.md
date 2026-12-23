@@ -1,4 +1,5 @@
 ---
+updated: 2026-08-19
 title: "טושיטה, דרמסלה"
 place: "טושיטה (Tushita Meditation Centre), מקלאוד גאנג', דהרמסלה"
 order: 1

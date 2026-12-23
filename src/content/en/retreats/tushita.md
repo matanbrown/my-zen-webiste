@@ -1,4 +1,5 @@
 ---
+updated: 2026-08-19
 title: "Tushita, Dharamsala"
 place: "Tushita Meditation Centre, McLeod Ganj, Dharamsala"
 year: 2015

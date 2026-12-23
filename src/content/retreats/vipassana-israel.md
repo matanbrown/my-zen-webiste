@@ -1,4 +1,5 @@
 ---
+updated: 2026-08-19
 title: "ויפאסנה ישראל"
 place: "דהאמה פאמודה (Dhamma Pamoda), ליד קיבוץ דגניה ב'"
 order: 2

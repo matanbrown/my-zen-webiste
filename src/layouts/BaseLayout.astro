@@ -55,8 +55,8 @@ const websiteJsonLd = {
   url: String(Astro.site),
   inLanguage: isEn ? "en-US" : "he-IL",
   description: isEn
-    ? "A personal Zen practice site: weekly lessons, meditation practices, poems, and retreat stories."
-    : "אתר תרגול זן אישי: שיעורים שבועיים, תרגולי מדיטציה, שירה וסיפורי ריטריט.",
+    ? "Lessons on Buddhism and Zen, meditation practices, retreat stories, and personal writing on everyday practice."
+    : "שיעורים על בודהיזם וזן בעברית, תרגולי מדיטציה, סיפורי ריטריטים וכתיבה אישית על התרגול בחיי היום-יום.",
 };
 
 const pageJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -157,14 +157,14 @@ const NAV: [string, string][] = isEn
 
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:url" content={canonicalUrl} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:locale" content={isEn ? "en_US" : "he_IL"} />
     <meta property="og:image" content={ogImageUrl} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={pageTitle} />
     {description && <meta name="twitter:description" content={description} />}
     <meta name="twitter:image" content={ogImageUrl} />
 

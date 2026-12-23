@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 title: "Four days of walking, Koh Phangan"
 place: "Inner Walk, Koh Phangan, Thailand"
 year: 2026

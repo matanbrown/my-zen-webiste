@@ -39,6 +39,7 @@ const retreats = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/retreats" }),
   schema: z.object({
     title: z.string(),
+    updated: z.coerce.date().optional(), // set when meaningfully editing this page; feeds <lastmod> in the sitemap
     place: z.string(), // e.g. "טושיטה, דרמסלה"
     year: z.number().optional(),
     order: z.number().default(0), // manual display order
@@ -91,6 +92,7 @@ const practices = defineCollection({
     title: z.string(),
     subtitle: z.string().optional(), // תיאור קצר, שורה אחת
     order: z.number().default(0), // סדר תצוגה ברשימה
+    updated: z.coerce.date().optional(), // set when meaningfully editing this page; feeds <lastmod> in the sitemap
     coverImage: z.string().optional(),
     coverImageAlt: z.string().optional(), // describe what's actually in the image; falls back to title
     coverImageCredit: z.string().optional(), // name + link back to source/license, when required
@@ -111,6 +113,8 @@ const library = defineCollection({
   schema: z.object({
     kind: z.enum(["book", "listen", "read", "practice"]),
     title: z.string(),
+    updated: z.coerce.date().optional(), // set when meaningfully editing this page; feeds <lastmod> in the sitemap
+
     originalTitle: z.string().optional(), // e.g. "Denkōroku 傳光録"
     author: z.string().optional(), // author, host, teacher, or whoever is behind it
     translator: z.string().optional(),
