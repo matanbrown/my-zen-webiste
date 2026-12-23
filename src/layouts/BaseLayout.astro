@@ -20,14 +20,20 @@ interface Props {
    * switcher on that page.
    */
   noindex?: boolean;
+  /**
+   * Use this exact string as the <title>, instead of appending the site name
+   * to `title`. The home pages need it: their title already ends in the site
+   * name, so the usual suffix would print it twice.
+   */
+  fullTitle?: string;
 }
-const { title, description, lang = "he", jsonLd, image = "/og-image.png", noindex = false } = Astro.props;
+const { title, description, lang = "he", jsonLd, image = "/og-image.png", noindex = false, fullTitle } = Astro.props;
 const ogImageUrl = new URL(image, Astro.site);
 const isEn = lang === "en";
 
 const SITE_NAME = isEn ? "Without Effort" : "ללא מאמץ";
 
-const pageTitle = title === SITE_NAME ? SITE_NAME : `${title} — ${SITE_NAME}`;
+const pageTitle = fullTitle ?? (title === SITE_NAME ? SITE_NAME : `${title} — ${SITE_NAME}`);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 
 // The home page already carries the full signup form, so the popup is not
