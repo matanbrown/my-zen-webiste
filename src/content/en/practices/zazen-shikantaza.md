@@ -5,7 +5,7 @@ coverImage: "https://media.matanbrown.com/practices/shikantaza/cover.webp"
 draft: false
 ---
 
-Shikantaza-style zazen comes from the Soto Zen school in Japan. This is the practice I do most in my day-to-day life — for close to 8 years now. In my view and my experience, it's a beneficial practice, with no small effect on the mind. I think everyone should try it and see for themselves what this practice stirs up in them.
+Shikantaza-style zazen comes from the Soto Zen school in Japan. This is the practice I do most in my day-to-day life — for close to 8 years now. In my view and my experience, it's a beneficial practice. I think everyone should try it and see for themselves what this practice stirs up in them.
 
 I learned the method from my teacher, Yuval Ido Tal ([his page](/inspirations/yuval-ido-tal/)).
 
