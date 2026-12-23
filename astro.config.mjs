@@ -41,7 +41,7 @@ function contentDates() {
     for (const [path, d] of map) if (path.startsWith(prefix) && d > best) best = d;
     return best;
   };
-  for (const section of ['lessons', 'poems', 'retreats', 'inspirations', 'off-the-cushion']) {
+  for (const section of ['lessons', 'poems', 'retreats', 'inspirations', 'off-the-cushion', 'practices', 'library']) {
     for (const [index, prefix] of [[`/${section}/`, `/${section}/`], [`/en/${section}/`, `/en/${section}/`]]) {
       const d = newest(prefix);
       if (d) map.set(index, d);

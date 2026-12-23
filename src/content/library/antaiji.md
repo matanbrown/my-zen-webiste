@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 kind: "practice"
 title: "אנטאיג'י"
 subtitle: "מנזר סוטו ביפן — \"זן בלי תוספות\"."

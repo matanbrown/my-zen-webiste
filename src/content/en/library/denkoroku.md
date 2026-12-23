@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 kind: "book"
 title: "The Record of the Transmission of the Light"
 originalTitle: "Denkōroku · 傳光録"

@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-15
 kind: "practice"
 title: "Tushita"
 subtitle: "A meditation centre in the forest above Dharamsala."

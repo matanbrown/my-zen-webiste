@@ -1,4 +1,5 @@
 ---
+updated: 2026-08-19
 title: "דפי בוקר"
 order: 6
 coverImage: "https://media.matanbrown.com/practices/morning-pages/cover.webp"
