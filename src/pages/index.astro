@@ -4,33 +4,55 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Enso from "../components/Enso.astro";
 import NewsletterSignup from "../components/NewsletterSignup.astro";
 
-// The home page is the front door: someone arriving from a shared link has
-// no idea where to begin, and a reverse-chronological feed drops them into
-// the middle of the path (a lesson on the Heart Sutra, say). So the body of
-// this page is an ordered introduction instead, starting where the tradition
-// does. The latest lesson gets one quiet line at the bottom — enough to show
-// the site is alive without competing with the path.
+// The home page leads with first-person writing: who writes here, and four
+// pieces from the practice itself. The ordered introduction to Buddhism stays,
+// right below, and is linked from the top so a newcomer finds it at once.
 //
 // This page absorbed what used to live at /start-here/, which now redirects
 // here (see public/_redirects). Keep it that way: the same orientation text
 // in two places, in two languages, is the thing that goes stale.
+
+// Excerpts are condensed from the pages themselves. If one of those pages
+// changes, check its excerpt here too.
+const STORIES = [
+  {
+    href: "/retreats/japan-monastery/",
+    title: "ריטריט במנזר ביפן",
+    text: "קמים בארבע. ואז יושבים שעתיים. לפני שהגעתי דמיינתי מנזר נוקשה, מלא חוקים וכללים. בפועל פגשתי משהו הרבה יותר אנושי.",
+  },
+  {
+    href: "/retreats/inner-walk-koh-phangan/",
+    title: "ארבעה ימים של הליכה, קופנגן",
+    text: "הולכים הלוך ושוב בקו ישר, כעשרים וחמישה צעדים. מגיעים לקצה, מסתובבים, חוזרים. ארבע שעות. ולפעמים, לקראת הסוף, הייתה לי תחושה שאין לי יותר מחשבות בראש. כאילו נגמר המלאי.",
+  },
+  {
+    href: "/practices/zazen-shikantaza/",
+    title: "מדיטציית זאזן שיקנטזה",
+    text: "התרגול שאני מבצע הכי הרבה בחיי היום-יום שלי. מתמסרים לעצם הישיבה, ומרפים מהשליטה על מה שקורה, בחוץ ובפנים.",
+  },
+  {
+    href: "/off-the-cushion/2026-08-03-the-question-that-stayed/",
+    title: "השאלה שנשארה איתי",
+    text: "ערב אחד, ביום השני לריטריט, נכנסתי לחדר כועס ועצבני. כל מה שרציתי היה לשים את הראש על הכרית ולהירדם. שאלה אחת לא נתנה לי מנוח: למה לחוות את הכאב הזה?",
+  },
+];
 
 // The path, in order. Each line says why this step comes where it does.
 const PATH = [
   {
     slug: "2026-08-04-who-was-the-buddha",
     title: "מי היה הבודהה?",
-    note: "סיפור חייו של סידהארתה גאוטמה, מהארמון ועד ההתעוררות תחת עץ הבודהי. הכול מתחיל כאן.",
+    note: "סיפור חייו, מהארמון ועד ההתעוררות תחת עץ הבודהי.",
   },
   {
     slug: "2026-08-06-the-four-noble-truths",
     title: "ארבע האמיתות הנאצלות",
-    note: "הדרשה הראשונה שלו אחרי ההתעוררות, ולב התרגול הבודהיסטי. לא פילוסופיה — תיאור של חוויה.",
+    note: "הדרשה הראשונה שלו אחרי ההתעוררות.",
   },
   {
     slug: "2026-08-07-the-eightfold-path",
     title: "דרך השמונה",
-    note: "האמת הרביעית מתוך הארבע, והצד המעשי שלהן. שמונה כיוונים, לא שמונה חוקים.",
+    note: "שמונה כיוונים, לא שמונה חוקים.",
   },
 ];
 
@@ -51,11 +73,34 @@ const latest = lessons[0];
     <p class="eyebrow">בודהיזם וזן, בעברית</p>
   </section>
 
-  <section class="path">
+  <section class="who">
+    <p>
+      קוראים לי מתן. לא הגעתי לבודהיזם כי חיפשתי פילוסופיה. הגעתי כי החיים
+      הפסיקו להסתדר בדרך שהייתי רגיל להבין אותם. אני כותב כאן
+      על זן ומדיטציה, אבל גם על מה שקורה כשהרעיונות האלה פוגשים את החיים
+      עצמם. <a href="/about/">עוד עליי</a>
+    </p>
+    <p class="start"><a href="#intro">חדשים לבודהיזם? התחילו כאן ↓</a></p>
+  </section>
+
+  <section class="stories">
+    <h2>מתוך התרגול</h2>
+    {
+      STORIES.map((s) => (
+        <article>
+          <h3>
+            <a href={s.href}>{s.title}</a>
+          </h3>
+          <p>{s.text}</p>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="path" id="intro">
     <h2>מבוא לבודהיזם</h2>
     <p class="intro">
-      אם הגעתם לכאן בלי רקע, זה הסדר שהייתי ממליץ עליו. שלושה שיעורים, כל אחד
-      עומד גם בפני עצמו.
+      אם הגעתם לכאן בלי רקע, זה הסדר שהייתי ממליץ עליו.
     </p>
 
     <ol>
@@ -72,25 +117,9 @@ const latest = lessons[0];
     </ol>
 
     <p class="after">
-      ומשם, אם זה מדבר אליכם:{" "}
-      <a href="/lessons/2026-08-15-what-is-a-bodhisattva/">מהו בודהיסטווה?</a>{" "}ו<a
-        href="/lessons/2026-08-19-the-heart-sutra/">סוטרת הלב</a
-      >.
+      רוצים להתחיל לשבת?{" "}
+      <a href="/lessons/2026-08-04-before-you-start-meditating/">מה כדאי לדעת לפני שמתחילים לתרגל</a>
     </p>
-  </section>
-
-  <section class="doors">
-    <h2>או מכיוון אחר</h2>
-    <ul>
-      <li>
-        <a href="/lessons/2026-08-04-before-you-start-meditating/">רוצים פשוט להתחיל לתרגל</a>{" "}
-        — מה כדאי לדעת לפני הישיבה הראשונה, ומשם ל<a href="/practices/">תרגולים</a>.
-      </li>
-      <li>
-        <a href="/retreats/">רוצים לקרוא סיפור</a> — ריטריטים שעשיתי, ממנזר זן ביפן
-        ועד ארבעה ימי הליכה בקופנגן.
-      </li>
-    </ul>
   </section>
 
   <section class="explore">
@@ -134,8 +163,30 @@ const latest = lessons[0];
     margin-top: var(--space-1);
   }
 
+  .who {
+    margin-top: var(--space-4);
+  }
+  .who .start {
+    margin-top: var(--space-2);
+  }
+
+  .stories {
+    margin-top: var(--space-5);
+  }
+  .stories article {
+    margin-top: var(--space-3);
+  }
+  .stories h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .stories article p {
+    margin: 0.3em 0 0;
+  }
+
   .path {
     margin-top: var(--space-5);
+    scroll-margin-top: var(--space-4);
   }
   .path .intro {
     margin-top: var(--space-1);
@@ -177,18 +228,6 @@ const latest = lessons[0];
   .path .after {
     margin-top: var(--space-3);
     font-size: 0.95rem;
-  }
-
-  .doors {
-    margin-top: var(--space-5);
-  }
-  .doors ul {
-    list-style: none;
-    padding: 0;
-    margin: var(--space-2) 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
   }
 
   .explore {
