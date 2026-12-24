@@ -212,21 +212,12 @@ koans." Both are full Zen traditions.
 
 ## Zen versus Pure Land
 
-The difference becomes clearer when you compare Zen to the Pure Land
-traditions. At the center of Pure Land is Amitābha, the Buddha
-identified with the "pure land" Sukhāvatī. In various Japanese forms
-of Pure Land, a practice developed called Nembutsu — reciting
-Amitābha's name. Especially with Shinran and the Jōdo Shinshū
-tradition, the idea of Other Power took a central place: instead of
-basing the path on my own ability to purify myself through my own
-practice, there's trust in Amitābha's vow and compassion.
-
-From the perspective of a Western Zen practitioner this can sound
-almost like a different religion — sitting without a goal on one
-side, reciting a Buddha's name and trusting in rebirth in a pure land
-on the other. And yet both are Mahayana. And both ask, in their own
-way, how we're freed from the illusion that the separate "I" can save
-itself through total control over life.
+The difference becomes clearer when Zen is set beside the Pure Land
+traditions. At their centre stands Amitabha, and instead of resting the
+path on my own ability to purify myself through my practice, they rest
+it on trust in his vow and his compassion. Sitting with no goal on one
+side, reciting a buddha's name on the other. It can sound almost like
+two religions, and still both are Mahayana.
 
 ## Zen versus Tibetan Buddhism
 
@@ -249,17 +240,9 @@ experiences themselves and the world. Zen tends to return again and
 again to sitting and to the activity itself — sitting, walking,
 eating, working — as the place where the path is realized.
 
-## And what about Nichiren?
-
-Another large Japanese Mahayana tradition is Nichiren, named after the
-13th-century Japanese teacher Nichiren. Nichiren gave the Lotus Sutra
-an especially central place. One of the practices most identified
-with the tradition is reciting Namu Myōhō Renge Kyō — devotion to the
-Dharma of the Lotus Sutra.
-
-Again we see how broad the concept "Japanese Buddhism" is. Soto Zen,
-Rinzai, Pure Land, and Nichiren all existed within the same culture,
-yet offered very different ways of living the dharma.
+I wrote about this difference at length, out of sitting in two
+monasteries, in
+[Zen and Tibetan Buddhism: Two Monasteries, Two Paths](/en/lessons/2026-12-24-zen-and-tibetan-buddhism/).
 
 ## So what's actually special about Zen?
 
