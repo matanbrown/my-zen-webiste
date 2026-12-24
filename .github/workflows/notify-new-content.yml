@@ -1,4 +1,4 @@
-name: Notify new lesson
+name: Notify new content
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       lesson_slug:
-        description: "Optional: force-send notification for this lesson slug (e.g. 2026-08-03-the-question-that-stayed), bypassing auto-detection. Leave empty for normal auto-detect behavior."
+        description: "Optional: force-send for one entry, as collection/slug (e.g. off-the-cushion/2026-08-03-the-question-that-stayed). A bare slug still means a lesson. Leave empty for normal auto-detect."
         required: false
         type: string
 
@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
 
-      - run: node scripts/notify-new-lesson.mjs
+      - run: node scripts/notify-new-content.mjs
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           LESSON_SLUG: ${{ github.event.inputs.lesson_slug }}
