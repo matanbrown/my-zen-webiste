@@ -79,6 +79,8 @@ function draftStateAtRef(gitRef, relPath) {
 }
 
 async function sendBroadcast({ apiKey, collection, slug, title, summary }) {
+  // DRY_RUN=1 prints the broadcast and sends nothing. Use it to confirm
+  // detection and wording before a merge that would really email the list.
   const { subject: kind, line } = COLLECTIONS[collection];
   const heUrl = `https://zen.matanbrown.com/${collection}/${slug}/`;
   const enUrl = `https://zen.matanbrown.com/en/${collection}/${slug}/`;
@@ -95,6 +97,17 @@ async function sendBroadcast({ apiKey, collection, slug, title, summary }) {
     `<p><a href="${heUrl}">לקרוא בעברית</a> · <a href="${enUrl}">Read in English</a></p>` +
     `<p style="font-size:12px;color:#888;">טיפ: אם המייל הזה נחת בטאב 'עדכונים'/'מבצעים', כדאי לגרור אותו ל-Primary פעם אחת.</p>` +
     `<p style="font-size:12px;color:#888;">להסרה מרשימת התפוצה: {{{RESEND_UNSUBSCRIBE_URL}}}</p>`;
+
+  if (process.env.DRY_RUN) {
+    console.log("--- DRY RUN, nothing sent ---");
+    console.log(`to segment: ${SEGMENT_ID}`);
+    console.log(`subject:    ${subject}`);
+    console.log(`he:         ${heUrl}`);
+    console.log(`en:         ${enUrl}`);
+    console.log("--- body ---");
+    console.log(text);
+    return;
+  }
 
   const res = await fetch("https://api.resend.com/broadcasts", {
     method: "POST",
@@ -117,7 +130,7 @@ async function sendBroadcast({ apiKey, collection, slug, title, summary }) {
 
 async function main() {
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  if (!apiKey && !process.env.DRY_RUN) {
     console.error("RESEND_API_KEY not set — cannot send broadcasts. Skipping.");
     return;
   }
