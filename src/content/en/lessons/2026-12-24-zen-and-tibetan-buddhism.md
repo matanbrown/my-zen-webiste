@@ -2,7 +2,7 @@
 title: "Zen and Tibetan Buddhism: Two Monasteries, Two Paths"
 date: 2026-12-24
 summary: "Both are Mahayana, and yet they look different, practice differently and study differently. What I experienced at Antaiji and at Tushita, and what stands behind it."
-draft: true
+draft: false
 ---
 
 Japanese Zen and Tibetan Buddhism both belong to Mahayana, the great
