@@ -50,7 +50,7 @@ Laos, and Cambodia.
 
 Its textual basis is the Pali Canon, a huge collection of discourses,
 monastic rules, and other writings preserved in Pali. It's the most
-complete Buddhist canon preserved in a classical Indian language.
+complete early Buddhist canon to survive in an Indic language.
 
 At the center of the path are teachings found in almost every form of
 Buddhism: the Four Noble Truths, the Eightfold Path, impermanence,
@@ -77,8 +77,8 @@ tradition.
 
 ## Mahayana
 
-Mahayana began developing gradually in India, around the start of the
-first millennium CE. It didn't appear in a single day, and at first
+Mahayana began developing gradually in India, around the turn between
+the first century BCE and the first century CE. It didn't appear in a single day, and at first
 it wasn't a "new church" splitting off from earlier Buddhism.
 Communities, texts, and new ideas appeared over time within the
 existing Buddhist world.
