@@ -94,17 +94,35 @@ no right or wrong here in how compassion is arrived at.
 
 ## And the fifth is when awakening happens
 
-Zen emphasizes sudden awakening. The Tibetan path is built as a
-gradual one, with stages and grounds to pass through.
+Zen emphasizes sudden awakening. Many Zen stories tell of a monk to
+whom something happened, and in that moment he woke up all at once.
+One of them tells of Xiangyan Zhixian, a ninth-century Chinese monk
+who was a great scholar of the sutras but who had made almost no
+headway in his meditation practice for years. One day, while sweeping
+the path, a pebble flew up and struck a stalk of bamboo. From that
+sound he awakened.
 
-This is not a new argument. It was held in Tibet in earnest, at Samye,
-and it is still considered a central point in distinguishing the two
-traditions.
+The Tibetan path, by contrast, is built as a gradual and mapped one.
+There is even a traditional painting of it, a thangka of the nine
+stages of calm abiding meditation. In it a monk chases an elephant
+along a winding path. The elephant is the mind, black and wild at
+first, and a black monkey leads it from one thing to the next. The
+monkey is distraction. As the stages go on the elephant and the monkey
+turn white, and in the last stage the elephant is entirely white and
+walks calmly on its own.
 
-Yet Soto Zen, the one I sit in, falls on neither side. Dogen removes
-the idea of a linear path leading toward a future realization, and he
-kept his students away from striving for a breakthrough. Not gradual
-and not sudden. Just sitting.
+It is a map. You can look at it and know where you stand.
+
+Yet Soto Zen, the one I sit in, falls on neither side.
+[Dogen](/en/inspirations/dogen/) removes the idea of a linear path
+leading toward a future realization, and he kept his students away
+from striving for a breakthrough.
+
+For him practice is not a means that leads to awakening. The sitting
+itself is awakening being realized, here and now. Not gradual and not
+sudden, and not something that happens at the end.
+
+Just sitting.
 
 ## What is left
 
