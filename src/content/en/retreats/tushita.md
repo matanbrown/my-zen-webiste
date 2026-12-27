@@ -1,5 +1,5 @@
 ---
-updated: 2026-08-19
+updated: 2026-12-27
 title: "Tushita, Dharamsala"
 place: "Tushita Meditation Centre, McLeod Ganj, Dharamsala"
 year: 2015
@@ -27,32 +27,77 @@ good fit for.
 ## Why Tushita specifically?
 
 Tushita is a center for studying and practicing Tibetan Buddhism,
-located above the town of McLeod Ganj in Dharamsala — the seat of the
-Dalai Lama in exile. The center's best-known course is a ten-day
-introduction to Buddhism, designed to be accessible even for people
-with no prior experience at all.
+located above the town of McLeod Ganj in Dharamsala, northern India,
+the seat of the Dalai Lama in exile. The center's best-known course is
+a ten-day introduction to Buddhism, designed to be accessible even for
+people with no prior experience at all.
 
-Unlike retreats that focus almost entirely on meditation, this one
-combines studying the Dharma with hands-on practice. For me, this was
-an excellent way to get to know the world of Buddhism for the first
-time.
+Unlike the nearby Vipassana center, where most of the time goes to
+meditation practice and relatively little to studying Buddhist
+philosophy, here the two are combined. For me this was an excellent
+way to get to know Buddhist philosophy, also called the Dharma, for
+the first time.
 
 ## What does the daily schedule look like?
 
-The days start early in the morning and end in the evening.
+The wake-up gong is at six in the morning, and the last session of the
+day ends around nine at night.
 
 Throughout the day there are classes on the fundamentals of Buddhism,
-guided meditations, discussion groups, rest time, and meals. In the
-last two days of the course there's a greater emphasis on continuous
-meditation practice.
+guided meditations, discussion groups, rest time, and meals. After
+lunch there's also a stretch of shared work, cleaning or helping in
+the kitchen, which is called karma yoga there. The evening meditations
+were usually tied to the philosophy taught that same day. The last two
+days before the course ends are given over to intensive meditation.
+
+## What surprised me?
+
+The number of participants, and the range of places they came from. On
+my course there were people from India, Israel, the United States,
+Canada, and elsewhere.
+
+Also the range of different meditation types we tried during the
+course. Until that point I had no idea there were so many different
+ways to practice.
+
+And the atmosphere. I had expected something stricter, and although
+most of the course passes in silence, there is room in it for questions
+and for discussion groups.
+
+## What stayed with me
+
+I remember a compassion meditation in which you practice compassion
+toward three people in turn. Someone you love, someone neutral, and
+someone you regard as an enemy.
+
+But what stayed with me most was the term emptiness, or no-self. We
+studied it and its place in the Dharma, and in the evening we did the
+meditation on it. Very strong sensations came up then of what is called
+no-self.
+
+That was the subject I found hardest to understand, and also the one
+that interested me most. That way of looking at life stayed with me
+long after the course ended.
+
+## What was hardest for me?
+
+Like other retreats I've attended, the prolonged sitting was the
+biggest challenge here too.
+
+Not just during the meditations. Most of the classes are also held
+sitting on cushions on the floor.
+
+One of the things I had worried about beforehand was keeping silent for
+ten days. In practice I found I had no trouble being quiet for a stretch
+like that, and I started to see what it gives you.
 
 ## How much does it cost?
 
-The center operates on a donation basis.
-
-There's currently a minimum amount that covers the cost of hosting,
-lodging, and food, and anyone who wants to can donate beyond that to
-help sustain the center's ongoing work.
+The center operates on a donation basis, but there is a minimum amount
+that covers the cost of hosting, lodging, and food, alongside a deposit
+required to hold a place. Anyone who wants to can donate beyond that to
+help sustain the center's ongoing work. The amounts are updated yearly
+and published on Tushita's own site.
 
 ## The food
 
@@ -60,37 +105,13 @@ The food is vegetarian and simple.
 
 Three meals a day are served during the course.
 
-## What do you do when you're not sitting?
-
-Besides the meditations, there's a lot of studying the Dharma.
-
-There's also time for rest, reading Buddhist books, and discussion
-groups about the material being taught.
-
-## What surprised me?
-
-The number of participants from all over the world.
-
-Also the range of different meditation types we tried during the
-course. Until that point I had no idea there were so many different
-ways to practice.
-
-## What was hardest for me?
-
-Like other retreats I've attended, the prolonged sitting was the
-biggest challenge here too.
-
-Not just during the meditations — most of the classes are also held
-sitting on cushions on the floor.
-
 ## What's worth knowing before you arrive?
 
 The entire course is taught in English.
 
-Unlike Vipassana retreats held in complete silence, the atmosphere here
-is much softer. There's room for questions, for discussion, and you're
-also encouraged to read books related to Buddhism as part of the
-learning process.
+You're encouraged to read books related to Buddhism as part of the
+learning process, and there's time set aside during the day for reading
+and rest.
 
 ## What's worth bringing?
 
