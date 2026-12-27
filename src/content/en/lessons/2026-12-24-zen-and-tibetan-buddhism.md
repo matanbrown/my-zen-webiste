@@ -21,8 +21,9 @@ Mahayana thought and Chinese Taoism, and only from there reached Japan.
 And still, when you practice in both, the difference is felt almost
 from the first moment.
 
-I practiced in both. At Antaiji, a Zen monastery in Japan, and at
-Tushita, a Tibetan monastery in Dharamsala in northern India. What I
+I practiced in both. At [Antaiji](/en/retreats/japan-monastery/), a
+Zen monastery in Japan, and at [Tushita](/en/retreats/tushita/), a
+Tibetan monastery in Dharamsala in northern India. What I
 describe here is what I experienced in two particular places, not a
 survey of two whole traditions.
 
