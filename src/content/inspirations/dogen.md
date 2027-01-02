@@ -1,5 +1,6 @@
 ---
 title: "דוגן"
+description: "מי היה דוגן, מייסד זרם הסוטו ביפן: המסע לסין, השאלה שליוותה אותו, והרעיון שהישיבה היא לא דרך להארה אלא הביטוי שלה."
 author: "דוגן"
 subtitle: "מייסד אסכולת הסוטו של הזן ביפן, ומחבר השובוגנזו."
 image: "https://media.matanbrown.com/inspirations/dogen/cover.webp"

@@ -1,5 +1,6 @@
 ---
 title: "יובל אידו טל"
+description: "המורה שדרכו פגשתי את הזן היפני. על הרכות שלו, על השירים שהביא לשיעורים, ועל מה שנשאר איתי."
 author: "יובל אידו טל"
 image: "https://media.matanbrown.com/inspirations/yuval-ido-tal/portrait.webp"
 imageAlt: "תצלום פורטרט של יובל אידו טל"

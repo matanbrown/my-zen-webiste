@@ -1,6 +1,7 @@
 ---
 updated: 2026-12-27
 title: "טושיטה, דרמסלה"
+description: "קורס מבוא לבודהיזם בן עשרה ימים בטושיטה, דרמסלה. סדר היום, השתיקה, האוכל והעלות, ומה נשאר איתי מהמפגש הראשון שלי עם הבודהיזם."
 place: "טושיטה (Tushita Meditation Centre), מקלאוד גאנג', דהרמסלה"
 order: 1
 coverImage: "https://media.matanbrown.com/retreats/tushita/cover.webp"

@@ -1,6 +1,7 @@
 ---
 updated: 2026-08-19
 title: "דפי בוקר"
+description: "שלושה עמודים בכתב יד, כל בוקר, בלי לחפש תובנה. על דפי הבוקר של ג'וליה קמרון, ומה עושים כשאין מה לכתוב."
 order: 6
 coverImage: "https://media.matanbrown.com/practices/morning-pages/cover.webp"
 coverImageAlt: "איור של דפי בוקר"

@@ -1,6 +1,7 @@
 ---
 updated: 2026-08-19
 title: "ויפאסנה ישראל"
+description: "איך נראה קורס ויפאסנה של עשרה ימים בדהאמה פאמודה, ליד דגניה ב'. סדר היום, האוכל, העלות, מה היה לי קשה ולמי זה מתאים."
 place: "דהאמה פאמודה (Dhamma Pamoda), ליד קיבוץ דגניה ב'"
 order: 2
 coverImage: "https://media.matanbrown.com/retreats/vipassana-israel/cover.webp"
