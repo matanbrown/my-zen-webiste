@@ -40,6 +40,7 @@ const retreats = defineCollection({
   schema: z.object({
     title: z.string(),
     updated: z.coerce.date().optional(), // set when meaningfully editing this page; feeds <lastmod> in the sitemap
+    description: z.string().optional(), // for search results and link previews; falls back to a generic line
     place: z.string(), // e.g. "טושיטה, דרמסלה"
     year: z.number().optional(),
     order: z.number().default(0), // manual display order
@@ -72,6 +73,7 @@ const inspirations = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/inspirations" }),
   schema: z.object({
     title: z.string(),
+    description: z.string().optional(), // for search results and link previews; falls back to a generic line
     author: z.string(),
     subtitle: z.string().optional(), // תיאור קצר, שורה אחת
     translator: z.string().optional(),
@@ -91,6 +93,7 @@ const practices = defineCollection({
   schema: z.object({
     title: z.string(),
     subtitle: z.string().optional(), // תיאור קצר, שורה אחת
+    description: z.string().optional(), // for search results and link previews; falls back to a generic line
     order: z.number().default(0), // סדר תצוגה ברשימה
     updated: z.coerce.date().optional(), // set when meaningfully editing this page; feeds <lastmod> in the sitemap
     coverImage: z.string().optional(),

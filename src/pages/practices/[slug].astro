@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SaveButton from "../../components/SaveButton.astro";
 import ShareButtons from "../../components/ShareButtons.astro";
+import MoreLinks from "../../components/MoreLinks.astro";
 
 export async function getStaticPaths() {
   const practices = await getCollection("practices", ({ data }) => !data.draft);
@@ -11,7 +12,11 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const description = entry.data.subtitle ?? `${entry.data.title} — תרגול מדיטציה מתוך "ללא מאמץ"`;
+const description = entry.data.description ?? entry.data.subtitle ?? `${entry.data.title} — תרגול מדיטציה מתוך "ללא מאמץ"`;
+const more = (await getCollection("practices", ({ data }) => !data.draft))
+  .filter((other) => other.id !== entry.id)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((other) => ({ href: `/practices/${other.id}/`, title: other.data.title }));
 
 const articleJsonLd = {
   "@context": "https://schema.org",
@@ -58,6 +63,8 @@ const breadcrumbJsonLd = {
     <Content />
   </div>
   <ShareButtons title={entry.data.title} lang="he" />
+
+  <MoreLinks heading="תרגולים נוספים" links={more} />
 
   <p><a href="/practices/">← כל התרגולים</a></p>
 </BaseLayout>
