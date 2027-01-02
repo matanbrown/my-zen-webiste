@@ -1,0 +1,27 @@
+---
+// Links from one entry to its siblings (other retreats, other practices).
+// Without it, an entry's only way in is its listing page, which readers who
+// arrive straight at the entry never see, and neither do search engines while
+// the listing pages are held back from Google (see utils/searchVisibility).
+interface Props {
+  heading: string;
+  links: { href: string; title: string }[];
+}
+const { heading, links } = Astro.props;
+---
+
+{links.length > 0 && (
+  <nav class="more-links" aria-label={heading}>
+    <h2>{heading}</h2>
+    <ul>
+      {links.map((link) => <li><a href={link.href}>{link.title}</a></li>)}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .more-links { margin-top: var(--space-4); }
+  .more-links h2 { font-size: 1rem; margin: 0 0 var(--space-1); }
+  .more-links ul { list-style: none; margin: 0; padding: 0; }
+  .more-links li { margin: 0 0 0.35rem; }
+</style>

@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ShareButtons from "../../components/ShareButtons.astro";
+import MoreLinks from "../../components/MoreLinks.astro";
 
 export async function getStaticPaths() {
   const items = await getCollection("inspirations", ({ data }) => !data.draft);
@@ -10,7 +11,11 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const description = `${entry.data.author} — השראה מתוך "ללא מאמץ"`;
+const description = entry.data.description ?? `${entry.data.author} — השראה מתוך "ללא מאמץ"`;
+const more = (await getCollection("inspirations", ({ data }) => !data.draft))
+  .filter((other) => other.id !== entry.id)
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())
+  .map((other) => ({ href: `/inspirations/${other.id}/`, title: other.data.title }));
 ---
 
 <BaseLayout title={entry.data.title} description={description} image={entry.data.image}>
@@ -49,6 +54,8 @@ const description = `${entry.data.author} — השראה מתוך "ללא מאמ
   )}
 
   <ShareButtons title={entry.data.title} lang="he" />
+
+  <MoreLinks heading="עוד השראות" links={more} />
 
   <p><a href="/inspirations/">← כל ההשראות</a></p>
 </BaseLayout>

@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the IndexNow step compares against the previous push
 
       - uses: actions/setup-node@v4
         with:
@@ -24,3 +26,11 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=zen-matanbrown
+
+      # On a normal push: only the pages whose content changed. On a manual run:
+      # every page in the sitemap. Never fails the deploy, which is already out.
+      - name: Tell Bing what changed (IndexNow)
+        continue-on-error: true
+        env:
+          SINCE: ${{ github.event_name == 'workflow_dispatch' && '--all' || github.event.before }}
+        run: node scripts/indexnow.mjs "$SINCE"

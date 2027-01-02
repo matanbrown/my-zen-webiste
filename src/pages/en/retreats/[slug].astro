@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import ShareButtons from "../../../components/ShareButtons.astro";
+import MoreLinks from "../../../components/MoreLinks.astro";
 import Gallery from "../../../components/Gallery.astro";
 
 export async function getStaticPaths() {
@@ -11,7 +12,11 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const description = `${entry.data.place}${entry.data.year ? " · " + entry.data.year : ""} — a personal story from "Without Effort"`;
+const description = entry.data.description ?? `${entry.data.place}${entry.data.year ? " · " + entry.data.year : ""} — a personal story from "Without Effort"`;
+const more = (await getCollection("retreatsEn", ({ data }) => !data.draft))
+  .filter((other) => other.id !== entry.id)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((other) => ({ href: `/en/retreats/${other.id}/`, title: other.data.title }));
 ---
 
 <BaseLayout title={entry.data.title} description={description} image={entry.data.coverImage} lang="en">
@@ -32,6 +37,8 @@ const description = `${entry.data.place}${entry.data.year ? " · " + entry.data.
   )}
 
   <ShareButtons title={entry.data.title} lang="en" />
+
+  <MoreLinks heading="More retreats" links={more} />
 
   <p><a href="/en/retreats/">← All retreats</a></p>
 </BaseLayout>

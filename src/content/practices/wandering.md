@@ -1,6 +1,7 @@
 ---
 updated: 2026-08-19
 title: "שוטטות"
+description: "הליכה בלי יעד, בלי \"לאן\", רק \"איך\". על שוטטות כתרגול, על המאמר של יובל אידו טל, ועל מה שמחבר אותה לזאזן."
 order: 3
 coverImage: "https://media.matanbrown.com/practices/shotetut/cover.webp"
 draft: false

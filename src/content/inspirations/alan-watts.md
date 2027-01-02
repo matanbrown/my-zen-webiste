@@ -1,5 +1,6 @@
 ---
 title: "אלן ווטס"
+description: "מי היה אלן ווטס, למה ביקר את הדרך שבה המערב אימץ את הזן, ומה נשאר איתי מהרעיון שאנחנו רואים רק חלק מהמציאות."
 author: "אלן ווטס"
 date: 2026-07-29
 image: "https://media.matanbrown.com/inspirations/alan-watts/portrait.jpg"

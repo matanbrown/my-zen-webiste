@@ -1,6 +1,7 @@
 ---
 updated: 2026-12-23
 title: "מדיטציית זאזן שיקנטזה"
+description: "שיקנטזה היא מדיטציית זן בלי מושא ריכוז: רק לשבת. מה זה, איך התרגול נראה בפועל, ואיך אפשר להתחיל בכמה דקות ביום."
 order: 1
 coverImage: "https://media.matanbrown.com/practices/shikantaza/cover.webp"
 draft: false

@@ -129,7 +129,7 @@ The long sittings, without a doubt.
 I wrote a separate piece about that part, because for me it was the most
 significant experience of the whole retreat — what happens when the pain
 arrives and there's nowhere to take it:
-[The Question That Stayed With Me — Pain During Meditation](/en/lessons/2026-08-03-the-question-that-stayed/)
+[The Question That Stayed With Me — Pain During Meditation](/en/off-the-cushion/2026-08-03-the-question-that-stayed/)
 
 ## What surprised me
 
