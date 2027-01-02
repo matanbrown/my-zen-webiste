@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import rehypeExternalLinks from 'rehype-external-links';
+import { isHeldBack } from './src/utils/searchVisibility.mjs';
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -71,7 +72,8 @@ export default defineConfig({
         !page.includes('/unsubscribe/') &&
         !page.includes('/saved/') &&
         !page.includes('/privacy/') &&
-        !/\/lessons\/\d+\/$/.test(page),
+        !/\/lessons\/\d+\/$/.test(page) &&
+        !isHeldBack(new URL(page).pathname),
       serialize: (item) => {
         const path = new URL(item.url).pathname;
         const d = DATES.get(path);

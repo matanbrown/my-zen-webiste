@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import CookieConsent from "../components/CookieConsent.astro";
 import NewsletterPopup from "../components/NewsletterPopup.astro";
+import { isHeldBack } from "../utils/searchVisibility.mjs";
 
 interface Props {
   title: string;
@@ -47,6 +48,12 @@ const otherLangPath = isEn
   ? Astro.url.pathname.replace(/^\/en\/?/, "/")
   : `/en${Astro.url.pathname}`;
 const otherLangUrl = new URL(otherLangPath, Astro.site);
+
+// Held-back pages get the robots tag but, unlike `noindex` pages, they do have
+// a twin in the other language, so they keep the language switch. hreflang is
+// only emitted when both versions are open to search.
+const hideFromSearch = noindex || isHeldBack(Astro.url.pathname);
+const showHreflang = !hideFromSearch && !isHeldBack(otherLangPath);
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
@@ -110,8 +117,8 @@ const NAV: [string, string][] = isEn
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
-    {!noindex && (
+    {hideFromSearch && <meta name="robots" content="noindex, follow" />}
+    {showHreflang && (
       <>
         <link rel="alternate" hreflang="he" href={isEn ? otherLangUrl : canonicalUrl} />
         <link rel="alternate" hreflang="en" href={isEn ? canonicalUrl : otherLangUrl} />
