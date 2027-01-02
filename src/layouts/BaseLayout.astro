@@ -49,11 +49,13 @@ const otherLangPath = isEn
   : `/en${Astro.url.pathname}`;
 const otherLangUrl = new URL(otherLangPath, Astro.site);
 
-// Held-back pages get the robots tag but, unlike `noindex` pages, they do have
-// a twin in the other language, so they keep the language switch. hreflang is
-// only emitted when both versions are open to search.
-const hideFromSearch = noindex || isHeldBack(Astro.url.pathname);
-const showHreflang = !hideFromSearch && !isHeldBack(otherLangPath);
+// Held-back pages are hidden from Google alone, so they get a `googlebot` tag;
+// `noindex` pages are hidden from every search engine with `robots`. Unlike
+// `noindex` pages, held-back ones have a twin in the other language, so they
+// keep the language switch. hreflang is only emitted when both versions are
+// open to Google.
+const heldBack = isHeldBack(Astro.url.pathname);
+const showHreflang = !noindex && !heldBack && !isHeldBack(otherLangPath);
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
@@ -117,7 +119,8 @@ const NAV: [string, string][] = isEn
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonicalUrl} />
-    {hideFromSearch && <meta name="robots" content="noindex, follow" />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!noindex && heldBack && <meta name="googlebot" content="noindex, follow" />}
     {showHreflang && (
       <>
         <link rel="alternate" hreflang="he" href={isEn ? otherLangUrl : canonicalUrl} />
