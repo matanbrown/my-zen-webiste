@@ -3,9 +3,10 @@
 // Experiment, January 2027: Google crawls the site and indexes none of it. Half
 // of the pages are English translations and several listing pages are close to
 // empty, so for now only the substantial Hebrew pages are offered for indexing.
-// Visitors see no difference, and the language switch stays.
+// Visitors see no difference, and the language switch stays. Other search engines
+// do show the site, so the tag addresses Google only.
 //
-// This one list drives both the robots tag (BaseLayout) and the sitemap
+// This one list drives both the googlebot tag (BaseLayout) and the sitemap
 // (astro.config), so the two can't disagree. Judge the result around the end of
 // March 2027. To undo it all, make isHeldBack return false.
 
